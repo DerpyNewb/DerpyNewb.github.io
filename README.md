@@ -1,7 +1,22 @@
 # Yohann Mar Gayao, projects
 
-The source of https://derpynewb.github.io/: data, automation and QA tools, AI video ads, explainer videos cut by code, and a separate page of Total War: WARHAMMER III mods. The mods page says what's been checked for each mod and what hasn't, taken from each mod's own README.
+The source of https://derpynewb.github.io/. The main page presents five projects as case files (the problem, the constraints, the decisions and an annotated screenshot), followed by the resumes as PDFs, the other tools, the AI video ads and the Total War: WARHAMMER III mods. The mods have their own page, which says what has been checked for each one and what hasn't.
 
-`index.html` is the main page, `mods.html` the mods, and both share `style.css`. No build step and no JavaScript. The images in `img/` are screenshots from the projects' repos, a still from one of the ads and a frame of one explainer.
+It is built with React and Vite. Both pages are rendered to HTML at build time, so the text reads without JavaScript, and React takes over in the browser. The 3D screen in the header uses three.js, which loads only on screens wider than 980 px and never under reduced motion.
+
+## Working on it
+
+```
+npm install
+npm run dev      # local dev server
+npm test         # unit tests (Vitest)
+npm run build    # pre-rendered site in dist/
+npm run check    # every link, resume PDF and old anchor resolves in dist/
+npm run serve    # serves dist/ on 127.0.0.1:8793 without caching
+```
+
+The text lives in `src/data/`, the components in `src/components/`, and the styles in `src/styles/site.css`. Images and the resume PDFs are in `public/` and keep their old URLs. `tests/3d/` holds two checks for flicker in the 3D header, and `tests/check-page.mjs` and `tests/check-minors.mjs` hold layout and behaviour checks. All of them run in a browser against the built site (open `/?debug` for the 3D ones).
+
+Pushing to `main` runs `.github/workflows/pages.yml`, which tests, builds, checks the links and deploys to GitHub Pages.
 
 Yohann Mar Gayao, yohanng500@gmail.com

@@ -9,7 +9,7 @@ const ease = t => {
 };
 
 export default function MotionSpec() {
-  const card = useRef(null), dot = useRef(null);
+  const card = useRef(null), dot = useRef(null), raf = useRef(0);
   const draw = (t, y) => {
     card.current.setAttribute('y', 70 - 18 * y);
     dot.current.setAttribute('cx', 320 * t);
@@ -17,9 +17,10 @@ export default function MotionSpec() {
   };
   const play = () => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return draw(1, 1);
+    cancelAnimationFrame(raf.current);
     const t0 = performance.now();
-    const tick = now => { const t = Math.min((now - t0) / 550, 1); draw(t, t < 1 ? ease(t) : 1); if (t < 1) requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
+    const tick = now => { const t = Math.min((now - t0) / 550, 1); draw(t, t < 1 ? ease(t) : 1); if (t < 1) raf.current = requestAnimationFrame(tick); };
+    raf.current = requestAnimationFrame(tick);
   };
   return (
     <div className="spec rise">

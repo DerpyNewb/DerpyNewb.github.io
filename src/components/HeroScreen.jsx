@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 export default function HeroScreen() {
   const stage = useRef(null);
   useEffect(() => {
-    if (!matchMedia('(min-width: 980px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!matchMedia('(min-width: 981px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let live = null, gone = false;
     import('../three/screenScene.js')
       .then(m => m.createScreenScene(stage.current, 'img/late-trip.webp'))

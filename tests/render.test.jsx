@@ -111,3 +111,14 @@ describe('final review fixes', () => {
     });
   }
 });
+
+describe('deferred minors', () => {
+  it('mods page has one banner header and marks its own nav link as current', () => {
+    const html = render('mods');
+    expect(html.match(/<header/g)).toHaveLength(1);
+    expect(html).toMatch(/<a[^>]*href="mods.html"[^>]*aria-current="page"|<a[^>]*aria-current="page"[^>]*href="mods.html"/);
+  });
+  it('home page marks no nav link as current', () => {
+    expect(render('index')).not.toContain('aria-current');
+  });
+});

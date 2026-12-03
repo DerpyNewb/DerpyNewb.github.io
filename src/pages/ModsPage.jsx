@@ -12,7 +12,7 @@ export default function ModsPage() {
   return (
     <div className="wrap" ref={root}>
       <LinkBar home={false} />
-      <header className="modhead">
+      <div className="modhead">
         <div>
           <h1>{M.title}</h1>
           <p className="tagline">{M.tagline}</p>
@@ -22,7 +22,7 @@ export default function ModsPage() {
           <li><a href={PERSON.github}>{PERSON.githubLabel}</a></li>
           <li><a href={`mailto:${PERSON.email}`}>{PERSON.email}</a></li>
         </ul>
-      </header>
+      </div>
       <main className="mods">
         <div className="intro">
           <h2>{M.tested.heading}</h2>

@@ -12,6 +12,7 @@ function shadowTexture() {
 }
 
 export async function createScreenScene(container, imageUrl) {
+  const img = await new THREE.ImageLoader().loadAsync(imageUrl);
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -21,7 +22,6 @@ export async function createScreenScene(container, imageUrl) {
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
   camera.position.set(0, 0.2, 7.2);
 
-  const img = await new THREE.ImageLoader().loadAsync(imageUrl);
   // a dark margin inside the texture keeps the bright screenshot edge away from the polygon edge, where only MSAA
   // smooths it; without it the shimmer check fails at the far, steep view
   const pad = document.createElement('canvas'); pad.width = img.width; pad.height = img.height;
@@ -59,9 +59,11 @@ export async function createScreenScene(container, imageUrl) {
     device.position.y = 0.1 + idle;
     shadow.material.opacity = 0.5 - idle * 1.2;
   };
-  renderer.setAnimationLoop(time => { if (!running) return; pose(time); renderer.render(scene, camera); });
+  const loop = time => { pose(time); renderer.render(scene, camera); };
+  const io = new IntersectionObserver(([e]) => renderer.setAnimationLoop(running && e.isIntersecting ? loop : null));
+  io.observe(container);
 
-  const stop = () => { running = false; renderer.setAnimationLoop(null); };
+  const stop = () => { running = false; io.disconnect(); renderer.setAnimationLoop(null); };
   // the checks drive an orbit camera; this stands in for OrbitControls around the device
   const target = new THREE.Vector3();
   const controls = { target, minDistance: 4.5, maxDistance: 12, autoRotateSpeed: 2, update() { camera.lookAt(target); } };
