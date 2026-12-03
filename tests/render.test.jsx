@@ -15,3 +15,26 @@ describe('pre-rendered pages', () => {
     });
   }
 });
+
+import { RESUMES, MOD_LINKS } from '../src/data/site.js';
+
+describe('home page', () => {
+  const html = render('index');
+  it('keeps every old section anchor', () => {
+    for (const id of ['start', 'late-trip', 'video-editing', 'inbox-triage', 'resumes', 'tools', 'video', 'mods'])
+      expect(html, id).toContain(`id="${id}"`);
+  });
+  it('links all eight resumes at their old paths', () => {
+    for (const r of RESUMES) expect(html, r.file).toContain(`href="resumes/${r.file}"`);
+  });
+  it('links each mod into mods.html', () => {
+    for (const m of MOD_LINKS) expect(html, m.anchor).toContain(`href="mods.html#${m.anchor}"`);
+  });
+  it('has exactly one main landmark and no checked blocks', () => {
+    expect(html.match(/<main/g)).toHaveLength(1);
+    expect(html).not.toContain("What's checked");
+  });
+  it('puts the name in the h1', () => {
+    expect(html).toMatch(/<h1[^>]*>Yohann Mar Gayao<\/h1>/);
+  });
+});

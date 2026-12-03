@@ -45,7 +45,7 @@ export const CASES = [
     pins: [
       { x: 30, y: 25, t: 'The video stays in view', d: 'From 1180 px it sits beside its storyboard and sticks near the top while the script is read.' },
       { x: 41.8, y: 32.6, t: 'A still at every line', d: 'Picking a frame plays the video from that moment.' },
-      { x: 82.2, y: 26.3, t: 'Number and time in blue pencil', d: 'The frame being played is washed in pencil blue.' },
+      { x: 86, y: 26.3, t: 'Number and time in blue pencil', d: 'The frame being played is washed in pencil blue.' },
       { x: 63.7, y: 11.2, t: 'One line of facts', d: 'Length, format, how it was made and a link to YouTube.' }
     ],
     stack: ['Python', 'Blender', 'Unreal Engine', 'FFmpeg', 'Manim'],
@@ -67,9 +67,9 @@ export const CASES = [
       'Updates the tracker and sends anything uncertain to a review list.'
     ],
     pins: [
-      { x: 19.5, y: 50, t: 'Two inboxes', d: 'Both Gmail accounts, inbox and spam, for the last three days.' },
+      { x: 19.5, y: 45, t: 'Two inboxes', d: 'Both Gmail accounts, inbox and spam, for the last three days.' },
       { x: 34.9, y: 21, t: 'Sort and redact', d: 'Each email is skipped, sent as an alert only, or redacted and sent to the model.' },
-      { x: 44, y: 71, t: 'A fallback model', d: 'If Gemini fails, a lighter Gemini model takes over on the same key.' },
+      { x: 59.5, y: 71, t: 'The models', d: 'Gemini, with a lighter Gemini model as the fallback on the same key, and an output schema.' },
       { x: 60, y: 33, t: 'Check extraction', d: 'Rejects made-up quotes, bad dates and unknown categories.' },
       { x: 87.75, y: 21, t: 'Update tracker', d: 'Changes the matching row through jt, which backs up the workbook before every save.' }
     ],
