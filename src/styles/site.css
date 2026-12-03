@@ -119,8 +119,8 @@ section { padding-top: 96px; }
 .tool p:not(.links), .ads p:not(.links) { color: var(--muted); font-size: 15px; margin-top: 6px; }
 .ads { display: grid; grid-template-columns: 1.2fr 1fr; }
 .tool, .ads { transition: transform .25s cubic-bezier(.2,.7,.2,1), border-color .2s; }
-.tool:hover, .ads:hover { transform: translateY(-3px); border-color: #3a3a40; }
-.js .rise { opacity: 0; transform: translateY(18px); transition: opacity .55s cubic-bezier(.05,.7,.1,1), transform .55s cubic-bezier(.05,.7,.1,1); }
+.tool:hover, .ads:hover, .js .tool.rise.in:hover, .js .ads.rise.in:hover { transform: translateY(-3px); border-color: #3a3a40; }
+.js .rise { opacity: 0; transform: translateY(18px); transition: opacity .55s cubic-bezier(.05,.7,.1,1), transform .55s cubic-bezier(.05,.7,.1,1), border-color .2s; }
 .js .rise.in { opacity: 1; transform: none; }
 .ads .th { aspect-ratio: auto; background: none; }
 .ads .txt { padding: 28px; align-self: center; }
@@ -130,7 +130,7 @@ section { padding-top: 96px; }
 .modlist a:hover { border-color: var(--accent); color: var(--accent); }
 
 .modhead { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px 56px; align-items: end; padding-block: 56px 40px; border-bottom: 1px solid var(--line); }
-.modhead h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.02; font-weight: 800; letter-spacing: -.02em; }
+.modhead h1 { font-size: clamp(28px, 9vw, 64px); line-height: 1.02; font-weight: 800; letter-spacing: -.02em; }
 .modhead .tagline { color: var(--muted); font-size: 20px; margin-top: 14px; }
 .modhead .reach { flex-direction: column; margin: 0; }
 .mods { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 32px 64px; margin-top: 64px; }
@@ -178,5 +178,5 @@ section { padding-top: 96px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .js .rise { opacity: 1; transform: none; }
-  .tool:hover, .ads:hover { transform: none; }
+  .tool:hover, .ads:hover, .js .tool.rise.in:hover, .js .ads.rise.in:hover { transform: none; }
 }

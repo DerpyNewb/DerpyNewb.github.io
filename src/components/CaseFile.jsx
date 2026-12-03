@@ -15,7 +15,7 @@ export default function CaseFile({ c }) {
         <ul className="chips">{c.stack.map(s => <li key={s}>{s}</li>)}</ul>
         <div className="links">
           {c.links.map(([label, href]) => (
-            <a key={href} href={href}>{label}{label.startsWith('Source') || label === 'Download' ? <Vh>: {c.name}</Vh> : null}</a>
+            <a key={href} href={href}>{label}<Vh>: {c.name}</Vh></a>
           ))}
         </div>
       </aside>

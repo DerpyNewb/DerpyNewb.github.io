@@ -83,3 +83,31 @@ describe('mods page', () => {
     }
   });
 });
+
+describe('final review fixes', () => {
+  const read = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+  const css = read('src/styles/site.css');
+  it('lets the card hover lift beat the finished entrance', () => {
+    expect(css).toMatch(/\.js \.tool\.rise\.in:hover[^{]*\{[^}]*translateY\(-3px\)/);
+  });
+  it('drops the js class if the bundle never runs, and the hook says it ran', () => {
+    for (const f of ['index.html', 'mods.html']) expect(read(f), f).toMatch(/setTimeout[\s\S]*__risen[\s\S]*classList\.remove\('js'\)/);
+    expect(read('src/hooks/useRise.js')).toContain('window.__risen = true');
+  });
+  it('keeps both meta descriptions and the empty favicon', () => {
+    for (const f of ['index.html', 'mods.html']) {
+      expect(read(f), f).toContain('<meta name="description"');
+      expect(read(f), f).toContain('<link rel="icon" href="data:,">');
+    }
+  });
+  for (const page of ['index', 'mods']) {
+    it(`${page}: links with the same name go to the same place`, () => {
+      const seen = new Map();
+      for (const [, href, inner] of render(page).matchAll(/<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
+        const name = inner.replace(/<[^>]+>/g, '').replace(/<!-- -->/g, '');
+        if (seen.has(name) && seen.get(name) !== href) throw new Error(`"${name}" names both ${seen.get(name)} and ${href}`);
+        seen.set(name, href);
+      }
+    });
+  }
+});
