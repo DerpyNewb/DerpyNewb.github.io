@@ -129,6 +129,27 @@ section { padding-top: 96px; }
 .modlist a { padding: 0 16px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink); text-decoration: none; }
 .modlist a:hover { border-color: var(--accent); color: var(--accent); }
 
+.modhead { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px 56px; align-items: end; padding-block: 56px 40px; border-bottom: 1px solid var(--line); }
+.modhead h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.02; font-weight: 800; letter-spacing: -.02em; }
+.modhead .tagline { color: var(--muted); font-size: 20px; margin-top: 14px; }
+.modhead .reach { flex-direction: column; margin: 0; }
+.mods { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 32px 64px; margin-top: 64px; }
+.intro { align-self: start; display: grid; gap: 16px; }
+.intro h2 { font-size: 28px; font-weight: 800; line-height: 1.15; }
+.intro .kd { max-width: 40ch; }
+@media (min-width: 981px) and (min-height: 640px) { .intro { position: sticky; top: 32px; } }
+.project { display: grid; gap: 14px; align-content: start; padding-block: 30px 34px; border-top: 1px solid var(--line); }
+.project:first-child { border-top: 0; padding-top: 0; }
+.project h2 { font-size: 26px; font-weight: 800; line-height: 1.15; }
+.project p { max-width: 62ch; }
+.project .facts { font-size: 13px; }
+.ledger { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; margin: 4px 0 0; max-width: 62ch; }
+.ledger dt { font-size: 15px; line-height: 1.75; font-weight: 600; white-space: nowrap; display: flex; align-items: center; gap: 8px; align-self: start; }
+.ledger dt::before { content: ""; width: 9px; height: 9px; border: 1.5px solid var(--accent); }
+.ledger dt.done::before { background: var(--accent); }
+.ledger dd { margin: 0; color: var(--muted); }
+.project .links { margin-top: 0; }
+
 .foot { margin-top: 140px; border-top: 1px solid var(--line); padding-block: 48px 64px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; }
 .foot h2 { font-size: clamp(32px, 4vw, 56px); font-weight: 800; letter-spacing: -.02em; margin-top: 10px; }
 .foot .reach { flex-direction: column; margin: 0; align-self: end; }
@@ -142,6 +163,7 @@ section { padding-top: 96px; }
   .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ads { grid-template-columns: 1fr; }
   .resumes { grid-template-columns: 1fr; }
+  .modhead, .mods { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
   .notes { grid-template-columns: 1fr; }
@@ -150,6 +172,8 @@ section { padding-top: 96px; }
   .index .kd { display: none; }
   .tools { grid-template-columns: 1fr; }
   .side .big { font-size: 64px; }
+  .ledger { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .ledger dd + dt { margin-top: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }

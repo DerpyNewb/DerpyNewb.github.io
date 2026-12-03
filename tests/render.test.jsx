@@ -58,3 +58,28 @@ describe('interactive parts', () => {
     expect(block).toMatch(/\.rise[^{]*\{[^}]*opacity:\s*1[^}]*transform:\s*none/);
   });
 });
+
+import { MODS_PAGE } from '../src/data/mods.js';
+
+describe('mods page', () => {
+  const html = render('mods');
+  const esc = s => s.replace(/&/g, '&amp;').replace(/'/g, '&#x27;');
+  it('keeps every mod anchor', () => {
+    for (const m of MOD_LINKS) expect(html, m.anchor).toContain(`id="${m.anchor}"`);
+  });
+  it('keeps the tested-outside-the-game intro', () => {
+    expect(html).toMatch(/<h2[^>]*>Tested outside the game<\/h2>/);
+  });
+  it('has exactly one main landmark', () => {
+    expect(html.match(/<main/g)).toHaveLength(1);
+  });
+  it('gives each mod an h2 with its name', () => {
+    for (const m of MODS_PAGE.mods) expect(html, m.name).toMatch(new RegExp(`<h2[^>]*>${esc(m.name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</h2>`));
+  });
+  it('keeps every ledger row and link', () => {
+    for (const m of MODS_PAGE.mods) {
+      for (const l of m.ledger) expect(html, m.id).toContain(esc(l.text));
+      for (const [, href] of m.links) expect(html, href).toContain(`href="${href}"`);
+    }
+  });
+});
