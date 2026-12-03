@@ -20,7 +20,6 @@ export const NAV = [
 export const SECTIONS = {
   work: { title: 'Work', intro: 'Four case files: the problem, the constraints and what was decided.' },
   resumes: { title: 'Resumes', intro: 'One page each, as PDFs. Pick the one closest to the role.' },
-  tools: { title: 'More tools', intro: 'A desktop calculator, an AI SQL agent and gameplay video QA.' },
   video: { title: 'AI video ads', intro: 'Every clip is AI-generated, people included. None of it is client work.' },
   mods: { title: 'Total War: WARHAMMER III mods', intro: 'Eight campaign and battle mods, most generated from Python and tested outside the game.', more: 'Open the mods page' }
 };
@@ -34,21 +33,6 @@ export const RESUMES = [
   { role: 'AI video', summary: 'AI spec ads and Reels, and history videos animated without AI video.', file: 'Yohann_Mar_Gayao_Resume_AI_Video.pdf', sr: 'the AI video resume' },
   { role: 'Data analyst', summary: 'SQL and Python to process data and report findings.', file: 'Yohann_Mar_Gayao_Resume_Data_Analyst.pdf', sr: 'the data analyst resume' },
   { role: 'QA, gameplay and data', summary: 'Game QA and automated testing, from Lua test harnesses to gameplay-video checks.', file: 'Yohann_Mar_Gayao_Resume_QA.pdf', sr: 'the QA resume' }
-];
-
-export const TOOLS = [
-  { id: 'calc', name: 'Rust calculator', img: 'calculator', w: 322, h: 492, alt: 'The calculator showing 12+4 = 16.',
-    say: 'A desktop calculator with operator precedence, parentheses and negative numbers, shipped as one .exe.',
-    stack: ['Rust', 'egui'],
-    links: [['Download', 'https://github.com/DerpyNewb/rust-calculator/releases/latest'], ['Source on GitHub', 'https://github.com/DerpyNewb/rust-calculator']] },
-  { id: 'sql', name: 'SQL Query Agent',
-    say: 'Ask a question about a demo database in plain English. Claude writes the SQL, a Cloudflare Worker blocks anything but SELECTs, and the query runs on D1.',
-    stack: ['Cloudflare Worker', 'D1', 'Claude API', 'SQL'],
-    links: [['Source on GitHub', 'https://github.com/DerpyNewb/SQL-Agent-Demo']] },
-  { id: 'qa', name: 'Gameplay video QA',
-    say: 'Measures freezes, black frames, scene cuts and brightness jumps on every frame of a gameplay recording, and checks that bug reports point at real evidence.',
-    stack: ['Python', 'FFmpeg', 'MIT licence'],
-    links: [['Source on GitHub', 'https://github.com/DerpyNewb/gameplay-video-qa']] }
 ];
 
 export const ADS = {

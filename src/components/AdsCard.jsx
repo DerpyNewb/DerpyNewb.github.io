@@ -1,5 +1,5 @@
 import { ADS, SECTIONS } from '../data/site.js';
-import { Links } from './ToolCards.jsx';
+import Links from './Links.jsx';
 
 export default function AdsCard() {
   return (

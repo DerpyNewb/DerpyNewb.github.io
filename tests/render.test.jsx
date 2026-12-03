@@ -88,7 +88,7 @@ describe('final review fixes', () => {
   const read = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
   const css = read('src/styles/site.css');
   it('lets the card hover lift beat the finished entrance', () => {
-    expect(css).toMatch(/\.js \.tool\.rise\.in:hover[^{]*\{[^}]*translateY\(-3px\)/);
+    expect(css).toMatch(/\.js \.ads\.rise\.in:hover[^{]*\{[^}]*translateY\(-3px\)/);
   });
   it('drops the js class if the bundle never runs, and the hook says it ran', () => {
     for (const f of ['index.html', 'mods.html']) expect(read(f), f).toMatch(/setTimeout[\s\S]*__risen[\s\S]*classList\.remove\('js'\)/);
@@ -135,5 +135,19 @@ describe('automation portfolio case', () => {
   it('shows the dashboard, CRM and n8n tools once, not again under More tools', () => {
     for (const name of ['Business operations dashboard', 'Lead-to-CRM automation', 'Job posting triage in n8n'])
       expect(html.match(new RegExp(`>${name}</h3>`, 'g')), name).toHaveLength(1);
+  });
+});
+
+describe('created software case', () => {
+  const html = render('index');
+  it('holds the four software projects under the old #tools anchor', () => {
+    expect(html).toMatch(/<article[^>]*id="tools"/);
+    for (const [id, name] of [['job-tracker', 'Job tracker'], ['rust-calculator', 'Rust calculator'], ['sql-agent', 'SQL Query Agent'], ['gameplay-qa', 'Gameplay video QA']]) {
+      expect(html, id).toMatch(new RegExp(`<article[^>]*id="${id}"`));
+      expect(html.match(new RegExp(`>${name}</h3>`, 'g')), name).toHaveLength(1);
+    }
+  });
+  it('no longer has a separate More tools section', () => {
+    expect(html).not.toContain('More tools');
   });
 });

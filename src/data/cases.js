@@ -116,25 +116,47 @@ export const CASES = [
     links: [['Watch the eighteen videos', 'https://derpynewb.github.io/programmatic-video-editing/'], ['Source on GitHub', 'https://github.com/DerpyNewb/programmatic-video-editing']]
   },
   {
-    id: 'job-tracker', no: '03', name: 'Job tracker', kind: 'Desktop app, Rust and egui', year: '2026',
-    img: 'job-tracker', w: 720, h: 450,
-    alt: 'The tracker with a list of applications and a follow-up column showing four that need attention.',
-    line: 'A desktop app over an Excel log that puts the follow-ups first.',
-    problem: 'A job search kept in a spreadsheet hides the one thing that matters each morning: who is waiting on a reply.',
-    constraints: 'The workbook stays the record, and Excel may have it open at any moment. A save must never overwrite someone else’s change.',
-    decisions: [
-      'The follow-up column comes first, with a count, before the full list.',
-      'Saves refuse while Excel has the file open or it changed on disk, and back up first.',
-      'One search box covers company, role, notes and contact.',
-      'Every screen is rendered to an image in the tests, so a layout change shows up in review.'
-    ],
-    pins: [
-      { x: 57, y: 7, t: 'Save state', d: '"All changes saved" in the title bar.' },
-      { x: 21, y: 19, t: 'Follow-ups first', d: 'Each card says what is due and the next step.' },
-      { x: 87, y: 19, t: 'One search', d: 'Searches company, role, notes and contact at once.' }
-    ],
-    stack: ['Rust', 'egui', 'egui_kittest'],
-    links: [['Download', 'https://github.com/DerpyNewb/job-tracker/releases/latest'], ['Source on GitHub', 'https://github.com/DerpyNewb/job-tracker']]
+    id: 'tools', no: '03', name: 'Created software', kind: 'Four apps and tools', year: '2026',
+    img: 'job-tracker', w: 720, h: 450, pins: [],
+    line: 'Two desktop apps in Rust, an AI agent that answers questions about a database in SQL, and a tool that finds bugs in gameplay recordings.',
+    stack: ['Rust', 'egui', 'Python', 'FFmpeg', 'Cloudflare Worker', 'Claude API'],
+    links: [['Job tracker', '#job-tracker'], ['Rust calculator', '#rust-calculator'], ['SQL Query Agent', '#sql-agent'], ['Gameplay video QA', '#gameplay-qa']],
+    projects: [
+      {
+        id: 'job-tracker', name: 'Job tracker', kind: 'Desktop app, Rust and egui',
+        img: 'job-tracker', w: 720, h: 450,
+        alt: 'The tracker with a list of applications and a follow-up column showing four that need attention.',
+        line: 'A desktop app over an Excel log that puts the follow-ups first.',
+        problem: 'A job search kept in a spreadsheet hides the one thing that matters each morning: who is waiting on a reply.',
+        constraints: 'The workbook stays the record, and Excel may have it open at any moment. A save must never overwrite someone else’s change.',
+        decisions: [
+          'The follow-up column comes first, with a count, before the full list.',
+          'Saves refuse while Excel has the file open or it changed on disk, and back up first.',
+          'One search box covers company, role, notes and contact.',
+          'Every screen is rendered to an image in the tests, so a layout change shows up in review.'
+        ],
+        pins: [
+          { x: 57, y: 7, t: 'Save state', d: '"All changes saved" in the title bar.' },
+          { x: 21, y: 19, t: 'Follow-ups first', d: 'Each card says what is due and the next step.' },
+          { x: 87, y: 19, t: 'One search', d: 'Searches company, role, notes and contact at once.' }
+        ],
+        stack: ['Rust', 'egui', 'egui_kittest'],
+        links: [['Download', 'https://github.com/DerpyNewb/job-tracker/releases/latest'], ['Source on GitHub', 'https://github.com/DerpyNewb/job-tracker']]
+      },
+      { id: 'rust-calculator', name: 'Rust calculator', kind: 'Desktop app, Rust and egui',
+        img: 'calculator', w: 320, h: 490, alt: 'The calculator showing 12+4 = 16.',
+        line: 'A desktop calculator with operator precedence, parentheses and negative numbers, shipped as one .exe.',
+        stack: ['Rust', 'egui'],
+        links: [['Download', 'https://github.com/DerpyNewb/rust-calculator/releases/latest'], ['Source on GitHub', 'https://github.com/DerpyNewb/rust-calculator']] },
+      { id: 'sql-agent', name: 'SQL Query Agent', kind: 'AI agent, Cloudflare Worker and D1',
+        line: 'Ask a question about a demo database in plain English. Claude writes the SQL, a Cloudflare Worker blocks anything but SELECTs, and the query runs on D1.',
+        stack: ['Cloudflare Worker', 'D1', 'Claude API', 'SQL'],
+        links: [['Source on GitHub', 'https://github.com/DerpyNewb/SQL-Agent-Demo']] },
+      { id: 'gameplay-qa', name: 'Gameplay video QA', kind: 'Video QA tool, Python and FFmpeg',
+        line: 'Measures freezes, black frames, scene cuts and brightness jumps on every frame of a gameplay recording, and checks that bug reports point at real evidence.',
+        stack: ['Python', 'FFmpeg', 'MIT licence'],
+        links: [['Source on GitHub', 'https://github.com/DerpyNewb/gameplay-video-qa']] }
+    ]
   },
   {
     // facts: Code Projects/portfolio-site/DESIGN.md
