@@ -38,3 +38,23 @@ describe('home page', () => {
     expect(html).toMatch(/<h1[^>]*>Yohann Mar Gayao<\/h1>/);
   });
 });
+
+import { readFileSync } from 'node:fs';
+
+describe('interactive parts', () => {
+  const html = render('index');
+  const css = readFileSync(new URL('../src/styles/site.css', import.meta.url), 'utf8');
+  it('renders the keyboard slider and the motion spec button', () => {
+    expect(html).toMatch(/<input[^>]*type="range"[^>]*aria-label="Compare 21 November with 28 November"/);
+    expect(html).toContain('Play the entrance');
+  });
+  it('hides rising blocks only when JavaScript runs', () => {
+    expect(css).toContain('.js .rise');
+    const bare = css.match(/(^|[};,])\s*\.rise\s*\{[^}]*\}/g) || [];
+    for (const rule of bare) expect(rule).not.toMatch(/opacity:\s*0/);
+  });
+  it('shows rising blocks at rest under reduced motion', () => {
+    const block = css.slice(css.indexOf('prefers-reduced-motion'));
+    expect(block).toMatch(/\.rise[^{]*\{[^}]*opacity:\s*1[^}]*transform:\s*none/);
+  });
+});

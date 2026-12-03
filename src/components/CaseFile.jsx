@@ -21,7 +21,7 @@ export default function CaseFile({ c }) {
       </aside>
       <div className="body">
         <p className="lede rise">{c.line}</p>
-        {c.before ? <BeforeAfter c={c} /> : <PinnedShot c={c} />}
+        {c.before ? <BeforeAfter before={{ src: c.before, alt: c.beforeAlt }} after={{ src: c.img, alt: c.alt }} labels={c.compare.labels} label={c.compare.label} /> : <PinnedShot c={c} />}
         <ol className={`notes${c.pins.length ? '' : ' plain'}`}>
           {notes.map((p, i) => (
             <li key={p.t}>{c.pins.length ? <span className="n" aria-hidden="true">{i + 1}</span> : null}<span><b>{p.t}</b>{p.d}</span></li>

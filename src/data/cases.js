@@ -102,6 +102,7 @@ export const CASES = [
     id: 'this-site', no: '05', name: 'This site', kind: 'Website, five versions', year: '2026',
     img: 'site-after', before: 'site-before', w: 1280, h: 800,
     alt: 'The site on 28 November', beforeAlt: 'The site on 21 November',
+    compare: { labels: ['21 Nov', '28 Nov'], label: 'Compare 21 November with 28 November' },
     line: 'Five versions in six weeks, each one answering notes on the last.',
     problem: 'The first versions read as plain and text heavy. Hiring readers had to scroll a long list before reaching anything they could try.',
     constraints: 'GitHub Pages serves static files only. Sans-serif only, no green, night mode only, and every link at least 44 px tall.',
