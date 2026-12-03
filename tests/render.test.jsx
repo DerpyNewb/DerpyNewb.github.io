@@ -122,3 +122,18 @@ describe('deferred minors', () => {
     expect(render('index')).not.toContain('aria-current');
   });
 });
+
+describe('automation portfolio case', () => {
+  const html = render('index');
+  it('is case 01 with each project as its own heading and anchor', () => {
+    expect(html).toContain('id="automation"');
+    for (const [id, name] of [['late-trip', 'Late-trip monitor'], ['inbox-triage', 'Inbox triage'], ['operations-dashboard', 'Business operations dashboard'], ['lead-crm', 'Lead-to-CRM automation'], ['job-posting-triage', 'Job posting triage in n8n']]) {
+      expect(html, id).toMatch(new RegExp(`<article[^>]*id="${id}"`));
+      expect(html, name).toMatch(new RegExp(`<h3[^>]*>${name}</h3>`));
+    }
+  });
+  it('shows the dashboard, CRM and n8n tools once, not again under More tools', () => {
+    for (const name of ['Business operations dashboard', 'Lead-to-CRM automation', 'Job posting triage in n8n'])
+      expect(html.match(new RegExp(`>${name}</h3>`, 'g')), name).toHaveLength(1);
+  });
+});

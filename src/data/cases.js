@@ -1,32 +1,96 @@
 // Pin x and y are percentages of the image. late-trip and job-tracker come from the approved preview's cases.js.
 export const CASES = [
   {
-    id: 'late-trip', no: '01', name: 'Late-trip monitor', kind: 'Web app, interactive demo', year: '2026',
-    img: 'late-trip', w: 580, h: 350,
-    alt: 'The demo at 08:20 in the sample shift. One trip needs attention because its driver has gone quiet.',
-    line: 'A dispatch screen that shows only the few trips that need a person now.',
-    problem: 'A dispatcher may watch dozens of medical-transport trips at once. Most go to plan, so the screen has to surface the few that need a person, ideally before the pickup window closes.',
-    constraints: 'It reads only what a dispatch system already has: the schedule and the driver app updates. Silence from a driver can mean anything, so the screen must never guess.',
+    // the five automation projects; dashboard, lead-crm and job-posting-triage text comes from the old More tools cards
+    id: 'automation', no: '01', name: 'Automation portfolio', kind: 'Five automation projects', year: '2026',
+    img: 'late-trip', w: 580, h: 350, wide: true,
+    line: 'Five tools for desk work that repeats every day: dispatch alerts, job mail, property reports, new leads and job postings.',
+    problem: 'The same desk work comes back every day: watching trips for late pickups, sorting job mail, pulling property-management reports together, handling new leads and logging job postings.',
+    constraints: 'The demos run on made-up data, and the inbox triage has been tested on fictional mail only. Where an AI model is involved, its answer is never used as it comes.',
     decisions: [
-      'Late trips come first, then quiet drivers, then trips projected to miss their window.',
-      'A quiet driver gets its own dashed "No recent update" badge and is never shown as late.',
-      'One alert per trip and kind, so a re-run never alerts a desk twice.',
-      'A replay bar lets a visitor scrub the sample shift and watch trips change state.'
+      'Late-trip monitor: a driver who goes quiet is shown as having no recent update, never as late.',
+      'Inbox triage: a check rejects made-up quotes, bad dates and unknown categories before the tracker changes.',
+      'Lead-to-CRM: a person approves each AI assessment before the contact, task and email campaign go out.',
+      'Job posting triage: a posting that fails validation is logged as a failure instead of reaching the sheet.'
     ],
-    pins: [
-      { x: 55, y: 9, t: 'Replay bar', d: 'Scrub the 06:00 to 09:00 sample shift, or jump to the busiest moment.' },
-      { x: 45, y: 51, t: 'Sorted by urgency', d: 'Late first, then quiet drivers, then trips at risk.' },
-      { x: 14, y: 89, t: 'Quiet is not late', d: 'A dashed badge marks a driver who has gone quiet. The desk is asked to call.' },
-      { x: 92, y: 80, t: 'One alert per kind', d: 'The alert stays open until a dispatcher handles it.' }
-    ],
-    states: [
-      ['On track', 'ETA inside the window.', 'ok'],
-      ['At risk', 'Latest ETA is after the window closes.', 'warn'],
-      ['Late', 'Window closed, driver still on the way.', 'bad'],
-      ['No recent update', '15 minutes with no word from the driver.', 'quiet']
-    ],
-    stack: ['Python', 'SQLite', 'JavaScript'],
-    links: [['Try the demo', 'https://derpynewb.github.io/late-trip-monitor/'], ['Watch the demo video', 'https://youtu.be/g_FwG51fp8w'], ['Source on GitHub', 'https://github.com/DerpyNewb/late-trip-monitor']]
+    pins: [],
+    stack: ['Python', 'n8n', 'Gemini', 'SQLite', 'JavaScript'],
+    links: [['Late-trip monitor', '#late-trip'], ['Inbox triage', '#inbox-triage'], ['Operations dashboard', '#operations-dashboard'], ['Lead-to-CRM', '#lead-crm'], ['Job posting triage', '#job-posting-triage']],
+    projects: [
+      {
+        id: 'late-trip', name: 'Late-trip monitor', kind: 'Web app, interactive demo',
+        img: 'late-trip', w: 580, h: 350,
+        alt: 'The demo at 08:20 in the sample shift. One trip needs attention because its driver has gone quiet.',
+        line: 'A dispatch screen that shows only the few trips that need a person now.',
+        problem: 'A dispatcher may watch dozens of medical-transport trips at once. Most go to plan, so the screen has to surface the few that need a person, ideally before the pickup window closes.',
+        constraints: 'It reads only what a dispatch system already has: the schedule and the driver app updates. Silence from a driver can mean anything, so the screen must never guess.',
+        decisions: [
+          'Late trips come first, then quiet drivers, then trips projected to miss their window.',
+          'A quiet driver gets its own dashed "No recent update" badge and is never shown as late.',
+          'One alert per trip and kind, so a re-run never alerts a desk twice.',
+          'A replay bar lets a visitor scrub the sample shift and watch trips change state.'
+        ],
+        pins: [
+          { x: 55, y: 9, t: 'Replay bar', d: 'Scrub the 06:00 to 09:00 sample shift, or jump to the busiest moment.' },
+          { x: 45, y: 51, t: 'Sorted by urgency', d: 'Late first, then quiet drivers, then trips at risk.' },
+          { x: 14, y: 89, t: 'Quiet is not late', d: 'A dashed badge marks a driver who has gone quiet. The desk is asked to call.' },
+          { x: 92, y: 80, t: 'One alert per kind', d: 'The alert stays open until a dispatcher handles it.' }
+        ],
+        states: [
+          ['On track', 'ETA inside the window.', 'ok'],
+          ['At risk', 'Latest ETA is after the window closes.', 'warn'],
+          ['Late', 'Window closed, driver still on the way.', 'bad'],
+          ['No recent update', '15 minutes with no word from the driver.', 'quiet']
+        ],
+        stack: ['Python', 'SQLite', 'JavaScript'],
+        links: [['Try the demo', 'https://derpynewb.github.io/late-trip-monitor/'], ['Watch the demo video', 'https://youtu.be/g_FwG51fp8w'], ['Source on GitHub', 'https://github.com/DerpyNewb/late-trip-monitor']]
+      },
+      {
+        // facts: Code Projects/inbox-triage/README.md, and the old site's three steps and caption
+        id: 'inbox-triage', name: 'Inbox triage', kind: 'Automation, n8n workflow',
+        img: 'inbox-triage', w: 3400, h: 490, wide: true,
+        alt: 'The inbox triage workflow on the n8n canvas, from Run now to Finish run.',
+        caption: 'The demo run in n8n: two mailboxes of sample emails merge, are sorted and redacted, go to Gemini, and reach Update tracker.',
+        line: "An n8n workflow built to read a job seeker's Gmail twice a day and keep a job tracker up to date.",
+        problem: 'Replies about job applications arrive in two inboxes and in spam, and a tracker only helps if each one lands on the right row.',
+        constraints: 'A model’s answer can’t be trusted as it comes, and the tracker is a real workbook that a bad update must never damage. It has been tested on fictional mail only.',
+        decisions: [
+          'Reads two Gmail inboxes twice a day.',
+          'Sorts and redacts each email first, so only the ones that need it reach the model.',
+          'Gemini sorts the job mail, and a check rejects made-up quotes, bad dates and unknown categories.',
+          'Updates the tracker and sends anything uncertain to a review list.'
+        ],
+        pins: [
+          { x: 19.5, y: 45, t: 'Two inboxes', d: 'Both Gmail accounts, inbox and spam, for the last three days.' },
+          { x: 34.9, y: 21, t: 'Sort and redact', d: 'Each email is skipped, sent as an alert only, or redacted and sent to the model.' },
+          { x: 59.5, y: 71, t: 'The models', d: 'Gemini, with a lighter Gemini model as the fallback on the same key, and an output schema.' },
+          { x: 60, y: 33, t: 'Check extraction', d: 'Rejects made-up quotes, bad dates and unknown categories.' },
+          { x: 87.75, y: 21, t: 'Update tracker', d: 'Changes the matching row through jt, which backs up the workbook before every save.' }
+        ],
+        stack: ['n8n', 'Gemini', 'Node.js'],
+        links: [['Watch the demo video', 'https://youtu.be/6HLKQQUJvLs'], ['Source on GitHub', 'https://github.com/DerpyNewb/inbox-triage']]
+      },
+      {
+        id: 'operations-dashboard', name: 'Business operations dashboard', kind: 'Dashboard, Python and SQLite',
+        img: 'dashboard', w: 720, h: 450, alt: 'Open, urgent and overdue counts above the maintenance queue.',
+        line: "Turns a made-up property manager's CSV exports into one dashboard for maintenance, leasing and finance.",
+        stack: ['Python', 'SQLite', 'JavaScript'],
+        links: [['Watch the demo video', 'https://youtu.be/l6K9MAj0voo'], ['Source on GitHub', 'https://github.com/DerpyNewb/business-operations-dashboard']]
+      },
+      {
+        id: 'lead-crm', name: 'Lead-to-CRM automation', kind: 'Automation, Python and n8n',
+        line: 'Lead handling for a made-up property manager. A person approves each AI assessment before the contact, task and email campaign go out.',
+        stack: ['Python', 'SQLite', 'n8n', 'HubSpot and Instantly adapters'],
+        links: [['Watch the demo video', 'https://youtu.be/FQTKF4tTyXI'], ['Source on GitHub', 'https://github.com/DerpyNewb/lead-crm-automation']]
+      },
+      {
+        id: 'job-posting-triage', name: 'Job posting triage in n8n', kind: 'Automation, n8n workflow',
+        img: 'n8n', w: 850, h: 320, alt: 'The workflow on the n8n canvas: form, fetch, clean, extract fields, validate, then append to the tracker or log the failure.',
+        line: 'Paste a job link, and Gemini pulls the company, role, salary and requirements into a Google Sheet.',
+        stack: ['n8n', 'Gemini', 'Google Sheets'],
+        links: [['Watch the demo video', 'https://youtu.be/S-9qHvaUG3E'], ['Source on GitHub', 'https://github.com/DerpyNewb/automation-portfolio']]
+      }
+    ]
   },
   {
     // facts: Creative Projects/programmatic-video-editing/README.md and DESIGN.md, and the old site's three steps
@@ -52,32 +116,7 @@ export const CASES = [
     links: [['Watch the eighteen videos', 'https://derpynewb.github.io/programmatic-video-editing/'], ['Source on GitHub', 'https://github.com/DerpyNewb/programmatic-video-editing']]
   },
   {
-    // facts: Code Projects/inbox-triage/README.md, and the old site's three steps and caption
-    id: 'inbox-triage', no: '03', name: 'Inbox triage', kind: 'Automation, n8n workflow', year: '2026',
-    img: 'inbox-triage', w: 3400, h: 490, wide: true,
-    alt: 'The inbox triage workflow on the n8n canvas, from Run now to Finish run.',
-    caption: 'The demo run in n8n: two mailboxes of sample emails merge, are sorted and redacted, go to Gemini, and reach Update tracker.',
-    line: "An n8n workflow built to read a job seeker's Gmail twice a day and keep a job tracker up to date.",
-    problem: 'Replies about job applications arrive in two inboxes and in spam, and a tracker only helps if each one lands on the right row.',
-    constraints: 'A model’s answer can’t be trusted as it comes, and the tracker is a real workbook that a bad update must never damage. It has been tested on fictional mail only.',
-    decisions: [
-      'Reads two Gmail inboxes twice a day.',
-      'Sorts and redacts each email first, so only the ones that need it reach the model.',
-      'Gemini sorts the job mail, and a check rejects made-up quotes, bad dates and unknown categories.',
-      'Updates the tracker and sends anything uncertain to a review list.'
-    ],
-    pins: [
-      { x: 19.5, y: 45, t: 'Two inboxes', d: 'Both Gmail accounts, inbox and spam, for the last three days.' },
-      { x: 34.9, y: 21, t: 'Sort and redact', d: 'Each email is skipped, sent as an alert only, or redacted and sent to the model.' },
-      { x: 59.5, y: 71, t: 'The models', d: 'Gemini, with a lighter Gemini model as the fallback on the same key, and an output schema.' },
-      { x: 60, y: 33, t: 'Check extraction', d: 'Rejects made-up quotes, bad dates and unknown categories.' },
-      { x: 87.75, y: 21, t: 'Update tracker', d: 'Changes the matching row through jt, which backs up the workbook before every save.' }
-    ],
-    stack: ['n8n', 'Gemini', 'Node.js'],
-    links: [['Watch the demo video', 'https://youtu.be/6HLKQQUJvLs'], ['Source on GitHub', 'https://github.com/DerpyNewb/inbox-triage']]
-  },
-  {
-    id: 'job-tracker', no: '04', name: 'Job tracker', kind: 'Desktop app, Rust and egui', year: '2026',
+    id: 'job-tracker', no: '03', name: 'Job tracker', kind: 'Desktop app, Rust and egui', year: '2026',
     img: 'job-tracker', w: 720, h: 450,
     alt: 'The tracker with a list of applications and a follow-up column showing four that need attention.',
     line: 'A desktop app over an Excel log that puts the follow-ups first.',
@@ -99,7 +138,7 @@ export const CASES = [
   },
   {
     // facts: Code Projects/portfolio-site/DESIGN.md
-    id: 'this-site', no: '05', name: 'This site', kind: 'Website, five versions', year: '2026',
+    id: 'this-site', no: '04', name: 'This site', kind: 'Website, five versions', year: '2026',
     img: 'site-after', before: 'site-before', w: 1280, h: 800,
     alt: 'The site on 28 November', beforeAlt: 'The site on 21 November',
     compare: { labels: ['21 Nov', '28 Nov'], label: 'Compare 21 November with 28 November' },

@@ -1,6 +1,6 @@
 export default function PinnedShot({ c }) {
   const img = <img src={`img/${c.img}.webp`} width={c.w} height={c.h} alt={c.alt} loading="lazy" />;
-  const pins = c.pins.map((p, i) => (
+  const pins = (c.pins || []).map((p, i) => (
     <span key={i} className="pin" style={{ left: `${p.x}%`, top: `${p.y}%` }} aria-hidden="true">{i + 1}</span>
   ));
   return (

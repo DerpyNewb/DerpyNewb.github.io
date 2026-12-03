@@ -18,9 +18,9 @@ export const NAV = [
 ];
 
 export const SECTIONS = {
-  work: { title: 'Work', intro: 'Five case files: the problem, the constraints and what was decided.' },
+  work: { title: 'Work', intro: 'Four case files: the problem, the constraints and what was decided.' },
   resumes: { title: 'Resumes', intro: 'One page each, as PDFs. Pick the one closest to the role.' },
-  tools: { title: 'More tools', intro: 'Data, automation and desktop tools.' },
+  tools: { title: 'More tools', intro: 'A desktop calculator, an AI SQL agent and gameplay video QA.' },
   video: { title: 'AI video ads', intro: 'Every clip is AI-generated, people included. None of it is client work.' },
   mods: { title: 'Total War: WARHAMMER III mods', intro: 'Eight campaign and battle mods, most generated from Python and tested outside the game.', more: 'Open the mods page' }
 };
@@ -37,14 +37,6 @@ export const RESUMES = [
 ];
 
 export const TOOLS = [
-  { id: 'dash', name: 'Business operations dashboard', img: 'dashboard', w: 720, h: 450, alt: 'Open, urgent and overdue counts above the maintenance queue.',
-    say: "Turns a made-up property manager's CSV exports into one dashboard for maintenance, leasing and finance.",
-    stack: ['Python', 'SQLite', 'JavaScript'],
-    links: [['Watch the demo video', 'https://youtu.be/l6K9MAj0voo'], ['Source on GitHub', 'https://github.com/DerpyNewb/business-operations-dashboard']] },
-  { id: 'n8n', name: 'Job posting triage in n8n', img: 'n8n', w: 850, h: 320, alt: 'The workflow on the n8n canvas: form, fetch, clean, extract fields, validate, then append to the tracker or log the failure.',
-    say: 'Paste a job link, and Gemini pulls the company, role, salary and requirements into a Google Sheet.',
-    stack: ['n8n', 'Gemini', 'Google Sheets'],
-    links: [['Watch the demo video', 'https://youtu.be/S-9qHvaUG3E'], ['Source on GitHub', 'https://github.com/DerpyNewb/automation-portfolio']] },
   { id: 'calc', name: 'Rust calculator', img: 'calculator', w: 322, h: 492, alt: 'The calculator showing 12+4 = 16.',
     say: 'A desktop calculator with operator precedence, parentheses and negative numbers, shipped as one .exe.',
     stack: ['Rust', 'egui'],
@@ -56,11 +48,7 @@ export const TOOLS = [
   { id: 'qa', name: 'Gameplay video QA',
     say: 'Measures freezes, black frames, scene cuts and brightness jumps on every frame of a gameplay recording, and checks that bug reports point at real evidence.',
     stack: ['Python', 'FFmpeg', 'MIT licence'],
-    links: [['Source on GitHub', 'https://github.com/DerpyNewb/gameplay-video-qa']] },
-  { id: 'crm', name: 'Lead-to-CRM automation',
-    say: 'Lead handling for a made-up property manager. A person approves each AI assessment before the contact, task and email campaign go out.',
-    stack: ['Python', 'SQLite', 'n8n', 'HubSpot and Instantly adapters'],
-    links: [['Watch the demo video', 'https://youtu.be/FQTKF4tTyXI'], ['Source on GitHub', 'https://github.com/DerpyNewb/lead-crm-automation']] }
+    links: [['Source on GitHub', 'https://github.com/DerpyNewb/gameplay-video-qa']] }
 ];
 
 export const ADS = {

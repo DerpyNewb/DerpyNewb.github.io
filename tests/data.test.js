@@ -10,7 +10,13 @@ const img = name => existsSync(`public/img/${name}.webp`);
 
 describe('case files', () => {
   it('come in the agreed order', () => {
-    expect(CASES.map(c => c.id)).toEqual(['late-trip', 'video-editing', 'inbox-triage', 'job-tracker', 'this-site']);
+    expect(CASES.map(c => c.id)).toEqual(['automation', 'video-editing', 'job-tracker', 'this-site']);
+    expect(CASES.map(c => c.no)).toEqual(['01', '02', '03', '04']);
+  });
+  it('group the five automation projects in case 01, keeping the old anchors', () => {
+    expect(CASES[0].name).toBe('Automation portfolio');
+    expect(CASES[0].projects.map(p => p.id)).toEqual(['late-trip', 'inbox-triage', 'operations-dashboard', 'lead-crm', 'job-posting-triage']);
+    for (const p of CASES[0].projects) { expect(p.line, p.id).toBeTruthy(); expect(p.stack.length, p.id).toBeGreaterThan(0); expect(p.links.length, p.id).toBeGreaterThan(0); }
   });
   it('each have a problem, constraints, at least three decisions and a link', () => {
     for (const c of CASES) {
@@ -21,7 +27,7 @@ describe('case files', () => {
     }
   });
   it('place every pin inside the image', () => {
-    for (const p of CASES.flatMap(c => c.pins)) {
+    for (const p of CASES.flatMap(c => [...c.pins, ...(c.projects || []).flatMap(q => q.pins || [])])) {
       expect(p.x).toBeGreaterThanOrEqual(0); expect(p.x).toBeLessThanOrEqual(100);
       expect(p.y).toBeGreaterThanOrEqual(0); expect(p.y).toBeLessThanOrEqual(100);
     }
@@ -39,15 +45,15 @@ describe('site data', () => {
     for (const r of RESUMES) expect(existsSync(`public/resumes/${r.file}`), r.file).toBe(true);
   });
   it('points every image at a file that exists', () => {
-    for (const name of [...CASES.map(c => c.img), ...CASES.map(c => c.before).filter(Boolean), ...TOOLS.map(t => t.img).filter(Boolean), ADS.img])
+    for (const name of [...CASES.map(c => c.img), ...CASES.flatMap(c => c.projects || []).map(q => q.img).filter(Boolean), ...CASES.map(c => c.before).filter(Boolean), ...TOOLS.map(t => t.img).filter(Boolean), ADS.img])
       expect(img(name), name).toBe(true);
   });
   it('keeps the mods anchors in order on both pages', () => {
     expect(MOD_LINKS.map(m => m.anchor)).toEqual(MOD_ANCHORS);
     expect(MODS_PAGE.mods.map(m => m.id)).toEqual(MOD_ANCHORS);
   });
-  it('lists the six other tools', () => {
-    expect(TOOLS.map(t => t.id)).toEqual(['dash', 'n8n', 'calc', 'sql', 'qa', 'crm']);
+  it('lists the three tools that are not automation', () => {
+    expect(TOOLS.map(t => t.id)).toEqual(['calc', 'sql', 'qa']);
   });
   it('links the bar to the agreed sections', () => {
     expect(NAV.map(n => n.href)).toEqual(['#start', '#resumes', '#tools', '#video', 'mods.html']);
