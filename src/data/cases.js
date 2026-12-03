@@ -1,0 +1,124 @@
+// Pin x and y are percentages of the image. late-trip and job-tracker come from the approved preview's cases.js.
+export const CASES = [
+  {
+    id: 'late-trip', no: '01', name: 'Late-trip monitor', kind: 'Web app, interactive demo', year: '2026',
+    img: 'late-trip', w: 580, h: 350,
+    alt: 'The demo at 08:20 in the sample shift. One trip needs attention because its driver has gone quiet.',
+    line: 'A dispatch screen that shows only the few trips that need a person now.',
+    problem: 'A dispatcher may watch dozens of medical-transport trips at once. Most go to plan, so the screen has to surface the few that need a person, ideally before the pickup window closes.',
+    constraints: 'It reads only what a dispatch system already has: the schedule and the driver app updates. Silence from a driver can mean anything, so the screen must never guess.',
+    decisions: [
+      'Late trips come first, then quiet drivers, then trips projected to miss their window.',
+      'A quiet driver gets its own dashed "No recent update" badge and is never shown as late.',
+      'One alert per trip and kind, so a re-run never alerts a desk twice.',
+      'A replay bar lets a visitor scrub the sample shift and watch trips change state.'
+    ],
+    pins: [
+      { x: 55, y: 9, t: 'Replay bar', d: 'Scrub the 06:00 to 09:00 sample shift, or jump to the busiest moment.' },
+      { x: 45, y: 51, t: 'Sorted by urgency', d: 'Late first, then quiet drivers, then trips at risk.' },
+      { x: 14, y: 89, t: 'Quiet is not late', d: 'A dashed badge marks a driver who has gone quiet. The desk is asked to call.' },
+      { x: 92, y: 80, t: 'One alert per kind', d: 'The alert stays open until a dispatcher handles it.' }
+    ],
+    states: [
+      ['On track', 'ETA inside the window.', 'ok'],
+      ['At risk', 'Latest ETA is after the window closes.', 'warn'],
+      ['Late', 'Window closed, driver still on the way.', 'bad'],
+      ['No recent update', '15 minutes with no word from the driver.', 'quiet']
+    ],
+    stack: ['Python', 'SQLite', 'JavaScript'],
+    links: [['Try the demo', 'https://derpynewb.github.io/late-trip-monitor/'], ['Watch the demo video', 'https://youtu.be/g_FwG51fp8w'], ['Source on GitHub', 'https://github.com/DerpyNewb/late-trip-monitor']]
+  },
+  {
+    // facts: Creative Projects/programmatic-video-editing/README.md and DESIGN.md, and the old site's three steps
+    id: 'video-editing', no: '02', name: 'Programmatic video editing', kind: 'Video and a static site', year: '2026',
+    img: 'pve-storyboard', w: 1350, h: 860,
+    alt: 'The Battle of Manila on the video page: the vertical video on the left, and its storyboard on the right, a still and the narration for each line with its number and time.',
+    line: 'Eighteen narrated explainers with no AI video, each beside a storyboard that plays it from any line.',
+    problem: 'A page of long narrated videos asks a lot of a reader. Most want to see a few shots and how they were made, not press play and wait.',
+    constraints: 'Every cut and graphic is placed by code against the narrator’s words. The page is static, holds vertical and 16:9 videos, and has to read on a phone and without JavaScript.',
+    decisions: [
+      'Gemini TTS reads the script in one take, and faster-whisper times every word.',
+      'Code places each cut 0.12 seconds before its phrase.',
+      'Each video sits beside a storyboard: a still of each cut or line, and picking one plays the video from there.',
+      'Under 1180 px the storyboard becomes a strip to swipe, so the phone page stays short.'
+    ],
+    pins: [
+      { x: 30, y: 25, t: 'The video stays in view', d: 'From 1180 px it sits beside its storyboard and sticks near the top while the script is read.' },
+      { x: 41.8, y: 32.6, t: 'A still at every line', d: 'Picking a frame plays the video from that moment.' },
+      { x: 82.2, y: 26.3, t: 'Number and time in blue pencil', d: 'The frame being played is washed in pencil blue.' },
+      { x: 63.7, y: 11.2, t: 'One line of facts', d: 'Length, format, how it was made and a link to YouTube.' }
+    ],
+    stack: ['Python', 'Blender', 'Unreal Engine', 'FFmpeg', 'Manim'],
+    links: [['Watch the eighteen videos', 'https://derpynewb.github.io/programmatic-video-editing/'], ['Source on GitHub', 'https://github.com/DerpyNewb/programmatic-video-editing']]
+  },
+  {
+    // facts: Code Projects/inbox-triage/README.md, and the old site's three steps and caption
+    id: 'inbox-triage', no: '03', name: 'Inbox triage', kind: 'Automation, n8n workflow', year: '2026',
+    img: 'inbox-triage', w: 3400, h: 490, wide: true,
+    alt: 'The inbox triage workflow on the n8n canvas, from Run now to Finish run.',
+    caption: 'The demo run in n8n: two mailboxes of sample emails merge, are sorted and redacted, go to Gemini, and reach Update tracker.',
+    line: "An n8n workflow built to read a job seeker's Gmail twice a day and keep a job tracker up to date.",
+    problem: 'Replies about job applications arrive in two inboxes and in spam, and a tracker only helps if each one lands on the right row.',
+    constraints: 'A model’s answer can’t be trusted as it comes, and the tracker is a real workbook that a bad update must never damage. It has been tested on fictional mail only.',
+    decisions: [
+      'Reads two Gmail inboxes twice a day.',
+      'Sorts and redacts each email first, so only the ones that need it reach the model.',
+      'Gemini sorts the job mail, and a check rejects made-up quotes, bad dates and unknown categories.',
+      'Updates the tracker and sends anything uncertain to a review list.'
+    ],
+    pins: [
+      { x: 19.5, y: 50, t: 'Two inboxes', d: 'Both Gmail accounts, inbox and spam, for the last three days.' },
+      { x: 34.9, y: 21, t: 'Sort and redact', d: 'Each email is skipped, sent as an alert only, or redacted and sent to the model.' },
+      { x: 44, y: 71, t: 'A fallback model', d: 'If Gemini fails, a lighter Gemini model takes over on the same key.' },
+      { x: 60, y: 33, t: 'Check extraction', d: 'Rejects made-up quotes, bad dates and unknown categories.' },
+      { x: 87.75, y: 21, t: 'Update tracker', d: 'Changes the matching row through jt, which backs up the workbook before every save.' }
+    ],
+    stack: ['n8n', 'Gemini', 'Node.js'],
+    links: [['Watch the demo video', 'https://youtu.be/6HLKQQUJvLs'], ['Source on GitHub', 'https://github.com/DerpyNewb/inbox-triage']]
+  },
+  {
+    id: 'job-tracker', no: '04', name: 'Job tracker', kind: 'Desktop app, Rust and egui', year: '2026',
+    img: 'job-tracker', w: 720, h: 450,
+    alt: 'The tracker with a list of applications and a follow-up column showing four that need attention.',
+    line: 'A desktop app over an Excel log that puts the follow-ups first.',
+    problem: 'A job search kept in a spreadsheet hides the one thing that matters each morning: who is waiting on a reply.',
+    constraints: 'The workbook stays the record, and Excel may have it open at any moment. A save must never overwrite someone else’s change.',
+    decisions: [
+      'The follow-up column comes first, with a count, before the full list.',
+      'Saves refuse while Excel has the file open or it changed on disk, and back up first.',
+      'One search box covers company, role, notes and contact.',
+      'Every screen is rendered to an image in the tests, so a layout change shows up in review.'
+    ],
+    pins: [
+      { x: 57, y: 7, t: 'Save state', d: '"All changes saved" in the title bar.' },
+      { x: 21, y: 19, t: 'Follow-ups first', d: 'Each card says what is due and the next step.' },
+      { x: 87, y: 19, t: 'One search', d: 'Searches company, role, notes and contact at once.' }
+    ],
+    stack: ['Rust', 'egui', 'egui_kittest'],
+    links: [['Download', 'https://github.com/DerpyNewb/job-tracker/releases/latest'], ['Source on GitHub', 'https://github.com/DerpyNewb/job-tracker']]
+  },
+  {
+    // facts: Code Projects/portfolio-site/DESIGN.md
+    id: 'this-site', no: '05', name: 'This site', kind: 'Website, five versions', year: '2026',
+    img: 'site-after', before: 'site-before', w: 1280, h: 800,
+    alt: 'The site on 28 November', beforeAlt: 'The site on 21 November',
+    line: 'Five versions in six weeks, each one answering notes on the last.',
+    problem: 'The first versions read as plain and text heavy. Hiring readers had to scroll a long list before reaching anything they could try.',
+    constraints: 'GitHub Pages serves static files only. Sans-serif only, no green, night mode only, and every link at least 44 px tall.',
+    decisions: [
+      'The 28 November and 3 December redesigns were each picked from three local previews built side by side.',
+      'On 28 November a numbered "Three to look at first" box put the live demo one click from the top.',
+      'This version is a React rebuild, rendered to HTML at build time so the text reads without JavaScript.',
+      'Blocks rise into place once on scroll, and nothing moves under reduced motion.'
+    ],
+    notes: [
+      { t: 'Name first', d: 'The name and a one-line summary before anything else.' },
+      { t: 'Three to look at first', d: 'A numbered shortlist so a busy reader knows where to start.' },
+      { t: 'Role line', d: 'Taken from the resumes, so the site and the PDFs agree.' }
+    ],
+    pins: [],
+    extras: ['motionSpec'],
+    stack: ['React', 'Vite', 'three.js'],
+    links: [['Source on GitHub', 'https://github.com/DerpyNewb/DerpyNewb.github.io']]
+  }
+];
