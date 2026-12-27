@@ -112,6 +112,32 @@ export const CASES = [
       { x: 86, y: 26.3, t: 'Number and time in blue pencil', d: 'The frame being played is washed in pencil blue.' },
       { x: 63.7, y: 11.2, t: 'One line of facts', d: 'Length, format, how it was made and a link to YouTube.' }
     ],
+    clips: [
+      {
+        src: 'video/style-demo.mp4', poster: 'img/style-demo.webp', w: 1280, h: 720, name: 'Tabletop map',
+        label: 'Ten-second style demo: a paper map of Bataan rises into a cardboard model, and wooden blocks move across it',
+        caption: 'A paper map of Bataan rises into a cardboard model. Music: “Cinematic Crime Suspense” by tyops, CC BY 4.0, trimmed. Elevation: Terrain Tiles on AWS (Mapzen), with data courtesy of the U.S. Geological Survey and NOAA.',
+        credits: [['Music source', 'https://freesound.org/people/tyops/sounds/440897']]
+      },
+      {
+        src: 'video/demo-collage.mp4', poster: 'img/demo-collage.webp', w: 1280, h: 720, name: 'Paper collage',
+        label: 'Ten-second style demo: a ship cut from an old map sails over paper waves, and the camera pulls back to show a toy theatre',
+        caption: 'Magellan’s ship Victoria, cut from a 1589 map by Abraham Ortelius (public domain), sails through a toy theatre. Music: “Epic_Heroic_Orchestral_Dramatic” by SoundFlakes, CC BY 4.0, trimmed.',
+        credits: [['Map source', 'https://commons.wikimedia.org/?curid=2061644'], ['Music source', 'https://freesound.org/people/SoundFlakes/sounds/423499']]
+      },
+      {
+        src: 'video/demo-product.mp4', poster: 'img/demo-product.webp', w: 1280, h: 720, name: 'Exploded product',
+        label: 'Ten-second style demo: a wireless speaker comes apart into labelled parts, turns, and closes again',
+        caption: 'A speaker comes apart, shows its labelled parts and closes. The product is made up. Music: “Dramatic Action” by tyops, CC BY 4.0, trimmed.',
+        credits: [['Music source', 'https://freesound.org/people/tyops/sounds/588709']]
+      },
+      {
+        src: 'video/demo-city.mp4', poster: 'img/demo-city.webp', w: 1280, h: 720, name: 'Data as a city',
+        label: 'Ten-second style demo: seven towers show the Philippine census population growing from 27.1 million in 1960 to 109.0 million in 2020',
+        caption: 'Philippine census counts from 1960 to 2020, with one floor for each million people. Music: “Epic Drone Shots 001” by Sascha Ende, CC BY 4.0, trimmed.',
+        credits: [['Census figures', 'https://en.wikipedia.org/wiki/Census_in_the_Philippines'], ['Music source', 'https://commons.wikimedia.org/?curid=200679461']]
+      }
+    ],
     stack: ['Python', 'Blender', 'Unreal Engine', 'FFmpeg', 'Manim'],
     links: [['Watch the eighteen videos', 'https://derpynewb.github.io/programmatic-video-editing/'], ['Source on GitHub', 'https://github.com/DerpyNewb/programmatic-video-editing']]
   },

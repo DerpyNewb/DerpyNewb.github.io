@@ -52,6 +52,9 @@ describe('site data', () => {
     for (const name of [...CASES.map(c => c.img), ...CASES.flatMap(c => c.projects || []).map(q => q.img).filter(Boolean), ...CASES.map(c => c.before).filter(Boolean), ADS.img])
       expect(img(name), name).toBe(true);
   });
+  it('points every clip and its poster at a file that exists', () => {
+    for (const clip of CASES.flatMap(c => c.clips ?? [])) for (const f of [clip.src, clip.poster]) expect(existsSync(`public/${f}`), f).toBe(true);
+  });
   it('keeps the mods anchors in order on both pages', () => {
     expect(MOD_LINKS.map(m => m.anchor)).toEqual(MOD_ANCHORS);
     expect(MODS_PAGE.mods.map(m => m.id)).toEqual(MOD_ANCHORS);

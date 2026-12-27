@@ -2,6 +2,7 @@ import PinnedShot from './PinnedShot.jsx';
 import States from './States.jsx';
 import BeforeAfter from './BeforeAfter.jsx';
 import MotionSpec from './MotionSpec.jsx';
+import Clips from './Clips.jsx';
 import Vh from './Vh.jsx';
 
 function Notes({ c }) {
@@ -66,6 +67,7 @@ export default function CaseFile({ c }) {
           </>
         ) : (
           <>
+            {c.clips && <Clips clips={c.clips} />}
             {c.before ? <BeforeAfter before={{ src: c.before, alt: c.beforeAlt }} after={{ src: c.img, alt: c.alt }} labels={c.compare.labels} label={c.compare.label} /> : <PinnedShot c={c} />}
             <Notes c={c} />
             <Rows c={c} />
