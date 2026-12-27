@@ -5,10 +5,11 @@ export default function HeroFocus() {
   const stage = useRef(null), scene = useRef(null);
   const [live, setLive] = useState(false), [front, setFront] = useState(0), [turning, setTurning] = useState(true);
   useEffect(() => {
-    if (!matchMedia('(min-width: 981px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
     let gone = false;
-    import('../three/focusScene.js')
-      .then(m => m.createFocusScene(stage.current, { onFocus: setFront }))
+    const drop = () => { scene.current?.dispose(); scene.current = null; };
+    const load = () => import('../three/focusScene.js')
+      .then(m => m.createFocusScene(stage.current, { onFocus: setFront, onHand: () => setTurning(false), onLost: () => { drop(); setLive(false); } }))
       .then(s => {
         if (gone) return s.dispose();
         scene.current = s;
@@ -16,9 +17,11 @@ export default function HeroFocus() {
         if (new URLSearchParams(location.search).has('debug')) window.debugScene = s.debug;
       })
       .catch(e => console.warn('3D header off, the still image stays:', e.message));
-    return () => { gone = true; scene.current?.dispose(); scene.current = null; };
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); load(); } });
+    near.observe(stage.current);
+    return () => { gone = true; near.disconnect(); drop(); };
   }, []);
-  const pick = i => { scene.current?.show(i); if (live) setTurning(false); };
+  const pick = i => { scene.current?.show(i); };
   const toggle = () => { scene.current.auto(!turning); setTurning(!turning); };
   return (
     <div className="focus">

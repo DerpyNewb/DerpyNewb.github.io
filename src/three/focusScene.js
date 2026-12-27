@@ -194,7 +194,7 @@ function bug(m) {
 
 const image = url => new THREE.ImageLoader().loadAsync(url);
 
-export async function createFocusScene(container, { onFocus = () => {} } = {}) {
+export async function createFocusScene(container, { onFocus = () => {}, onHand = () => {}, onLost = () => {} } = {}) {
   const [ad, map] = await Promise.all([image('img/mistline.webp'), image('img/style-demo.webp'), document.fonts?.load(`600 40px ${SANS}`), document.fonts?.load(`600 40px ${MONO}`)]);
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -223,7 +223,7 @@ export async function createFocusScene(container, { onFocus = () => {} } = {}) {
   scene.add(key, back);
 
   container.appendChild(renderer.domElement);
-  let turn = 0, goal = 0, clock = 0, last = 0, since = 0, front = 0, auto = true, mx = 0, my = 0, px = 0, py = 0, running = true;
+  let turn = 0, goal = 0, clock = 0, last = 0, since = 0, front = 0, auto = true, mx = 0, my = 0, px = 0, py = 0, running = true, drag = null;
 
   function pose() {
     things.forEach((o, i) => {
@@ -241,21 +241,22 @@ export async function createFocusScene(container, { onFocus = () => {} } = {}) {
   const size = () => { const r = container.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); };
   function show(i, byHand) {
     const n = things.length;
-    if (byHand) auto = false;
+    if (byHand) { auto = false; onHand(); }
     since = 0;
-    goal += THREE.MathUtils.euclideanModulo(i - Math.round(goal / STEP) + n / 2 - 0.5, n) * STEP - (n / 2 - 0.5) * STEP;
+    const now = Math.round(goal / STEP);
+    goal = (now + THREE.MathUtils.euclideanModulo(i - now + (n - 1) / 2, n) - (n - 1) / 2) * STEP;
     if (i !== front) onFocus(front = i);
   }
   const loop = now => {
     const dt = Math.min((now - (last || now)) / 1000, 0.1);
     last = now; clock += dt; since += dt * 1000;
-    if (auto && since > HOLD) show((front + 1) % things.length);
-    turn += (goal - turn) * (1 - Math.exp(-4 * dt));
+    if (auto && !drag && since > HOLD) show((front + 1) % things.length);
+    turn += (goal - turn) * (1 - Math.exp((drag?.moved ? -14 : -4) * dt));
     px += (mx - px) * (1 - Math.exp(-3 * dt)); py += (my - py) * (1 - Math.exp(-3 * dt));
     pose(); look(); renderer.render(scene, camera);
   };
 
-  const onPointer = e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; };
+  const onPointer = e => { if (e.pointerType !== 'mouse') return; mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; };
   const ray = new THREE.Raycaster(), spot = new THREE.Vector2();
   const hit = e => {
     const r = renderer.domElement.getBoundingClientRect();
@@ -264,8 +265,25 @@ export async function createFocusScene(container, { onFocus = () => {} } = {}) {
     while (o && o.userData.index === undefined) o = o.parent;
     return o?.userData.index;
   };
-  renderer.domElement.addEventListener('click', e => { const i = hit(e); if (i !== undefined) show(i, true); });
-  renderer.domElement.addEventListener('pointermove', e => { renderer.domElement.style.cursor = hit(e) === undefined ? '' : 'pointer'; });
+  const canvas = renderer.domElement;
+  let dragged = false;
+  canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, goal, moved: false }; dragged = false; });
+  canvas.addEventListener('pointermove', e => {
+    if (!drag) { canvas.style.cursor = hit(e) === undefined ? '' : 'pointer'; return; }
+    const dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) < 8) return;
+    if (!drag.moved) { drag.moved = dragged = true; canvas.setPointerCapture(e.pointerId); }
+    goal = drag.goal - dx / canvas.clientWidth * 3.2;
+    since = 0;
+  });
+  const release = () => {
+    if (drag?.moved) show(THREE.MathUtils.euclideanModulo(Math.round(goal / STEP), things.length), true);
+    drag = null;
+  };
+  canvas.addEventListener('pointerup', release);
+  canvas.addEventListener('pointercancel', release);
+  canvas.addEventListener('click', e => { const i = dragged ? undefined : hit(e); if (i !== undefined) show(i, true); });
+  canvas.addEventListener('webglcontextlost', onLost);
   addEventListener('pointermove', onPointer);
   addEventListener('resize', size);
   size(); pose(); look();
@@ -279,6 +297,7 @@ export async function createFocusScene(container, { onFocus = () => {} } = {}) {
     auto(on) { auto = on; since = 0; },
     dispose() {
       stop();
+      canvas.removeEventListener('webglcontextlost', onLost);
       removeEventListener('resize', size);
       removeEventListener('pointermove', onPointer);
       scene.traverse(o => { o.geometry?.dispose(); o.material?.map?.dispose(); o.material?.dispose(); });
