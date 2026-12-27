@@ -16,7 +16,7 @@ describe('pre-rendered pages', () => {
   }
 });
 
-import { RESUMES, MOD_LINKS } from '../src/data/site.js';
+import { RESUMES, MOD_LINKS, FOCUS } from '../src/data/site.js';
 
 describe('home page', () => {
   const html = render('index');
@@ -33,6 +33,13 @@ describe('home page', () => {
   it('has exactly one main landmark and no checked blocks', () => {
     expect(html.match(/<main/g)).toHaveLength(1);
     expect(html).not.toContain("What's checked");
+  });
+  it('names every focus area in the header and links it to the work', () => {
+    expect(FOCUS).toHaveLength(7);
+    for (const f of FOCUS) {
+      expect(html, f.name).toContain(`<a href="${f.href}">${f.name}</a>`);
+      if (f.href.startsWith('#')) expect(html, f.href).toContain(`id="${f.href.slice(1)}"`);
+    }
   });
   it('puts the name in the h1', () => {
     expect(html).toMatch(/<h1[^>]*>Yohann Mar Gayao<\/h1>/);

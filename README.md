@@ -2,7 +2,7 @@
 
 The source of https://derpynewb.github.io/. The main page has four case files (the problem, the constraints, the decisions and annotated screenshots): an automation portfolio of five projects, programmatic video editing, four apps and tools under "Created software", and this site. The resumes as PDFs, the AI video ads and the Total War: WARHAMMER III mods follow. The mods have their own page, which says what has been checked for each one and what hasn't.
 
-It is built with React and Vite. Both pages are rendered to HTML at build time, so the text reads without JavaScript, and React takes over in the browser. The 3D screen in the header uses three.js, which loads only on screens wider than 980 px and never under reduced motion.
+It is built with React and Vite. Both pages are rendered to HTML at build time, so the text reads without JavaScript, and React takes over in the browser. The header has a turntable in three.js (`src/three/focusScene.js`) with one object for each kind of work: AI engineering, AI automation, game and XR, AI video, videos made with code, QA and data analysis. It loads only on screens wider than 980 px and never under reduced motion; everyone else gets a still of it (`public/img/focus.webp`). The links beside it (`FOCUS` in `src/data/site.js`) are in the same order as the objects.
 
 ## Working on it
 

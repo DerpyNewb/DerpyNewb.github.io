@@ -1,5 +1,5 @@
 import { PERSON } from '../data/site.js';
-import HeroScreen from './HeroScreen.jsx';
+import HeroFocus from './HeroFocus.jsx';
 
 export default function Hero() {
   return (
@@ -15,7 +15,7 @@ export default function Hero() {
           <li><a href={PERSON.resumeHref}>Download a resume</a></li>
         </ul>
       </div>
-      <HeroScreen />
+      <HeroFocus />
     </section>
   );
 }

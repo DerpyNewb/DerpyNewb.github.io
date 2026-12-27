@@ -6,7 +6,7 @@ async (page) => {
   await page.waitForFunction(() => window.debugScene, null, { timeout: 15000 });
   await page.waitForTimeout(1500);
   const views = await page.evaluate(async () => {
-    const { renderer, scene, camera, controls, stop } = window.debugScene;
+    const { renderer, scene, camera, controls, stop, set } = window.debugScene;
     stop();
     const W = renderer.domElement.width, H = renderer.domElement.height, pr = renderer.getPixelRatio();
     const bg = getComputedStyle(document.body).backgroundColor;
@@ -30,11 +30,12 @@ async (page) => {
     const step = (2 * Math.PI / 3600) * controls.autoRotateSpeed;
     const radius = camera.position.distanceTo(controls.target);
     const out = [];
-    for (const [d, polar] of [[controls.minDistance, 0.9], [radius, 1.0], [controls.maxDistance, 1.0], [controls.maxDistance, 1.35]]) {
+    const orbit = (d, polar) => k => { camera.position.setFromSphericalCoords(d, polar, 0.6 + k * step).add(controls.target); controls.update(); };
+    const table = from => k => set(from + k * 0.012, 1 + k / 60);
+    for (const [name, move] of [['table turning, 1 to 2', table(0.5)], ['table turning, 4 to 5', table(3.6)], ...[[controls.minDistance, 0.9], [radius, 1.0], [controls.maxDistance, 1.0], [controls.maxDistance, 1.35]].map(([d, polar]) => [`camera at ${d.toFixed(1)}, ${polar}`, orbit(d, polar)])]) {
       const js = { n: [0, 0], r: [0, 0] }; let prev = {};
       for (let k = 0; k < 6; k++) {
-        camera.position.setFromSphericalCoords(d, polar, 0.6 + k * step).add(controls.target);
-        controls.update();
+        move(k);
         const frames = { n: await grab(1), r: await grab(4) };
         for (const key of ['n', 'r']) {
           const l = frames[key];
@@ -43,7 +44,7 @@ async (page) => {
         }
       }
       const pct = ([b, a]) => a ? +(b / a * 100).toFixed(1) : 0;
-      out.push({ distance: +d.toFixed(1), polar, jumpShareNormal: pct(js.n), jumpShareReference: pct(js.r) });
+      out.push({ name, jumpShareNormal: pct(js.n), jumpShareReference: pct(js.r) });
     }
     return out;
   });
