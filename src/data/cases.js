@@ -136,6 +136,42 @@ export const CASES = [
         label: 'Ten-second style demo: seven towers show the Philippine census population growing from 27.1 million in 1960 to 109.0 million in 2020',
         caption: 'Philippine census counts from 1960 to 2020, with one floor for each million people. Music: “Epic Drone Shots 001” by Sascha Ende, CC BY 4.0, trimmed.',
         credits: [['Census figures', 'https://en.wikipedia.org/wiki/Census_in_the_Philippines'], ['Music source', 'https://commons.wikimedia.org/?curid=200679461']]
+      },
+      {
+        src: 'video/demo-photo.mp4', poster: 'img/demo-photo.webp', w: 1280, h: 720, name: 'Photo into 3D',
+        label: 'Ten-second style demo: a printed photo of a Jollibee opens into a 3D model of the same building, and the lights come on as evening falls',
+        caption: 'A printed photo opens into a 3D model, and day turns to evening. Photo: “Jollibee in Intramuros” by Wide Awake!, CC BY 4.0, levelled and cropped. Music: “Epic_Heroic_Orchestral_Dramatic” by SoundFlakes, CC BY 4.0, trimmed.',
+        credits: [['Photo source', 'https://commons.wikimedia.org/wiki/File:Jollibee_in_Intramuros_(2026-01-15).jpg'], ['Music source', 'https://freesound.org/people/SoundFlakes/sounds/423499']]
+      },
+      {
+        src: 'video/demo-layers.mp4', poster: 'img/demo-layers.webp', w: 1280, h: 720, name: 'Layered 2.5D',
+        label: 'Ten-second style demo: three vertical videos side by side show a sunset over mountains, boats on a bay, and an island map, each drawn in layers',
+        caption: 'Flat pictures stand at different depths while the camera drifts past them. From the battles of Irisan, Bangkusay Channel and Corregidor. Music: “Epic Drone Shots 001” by Sascha Ende, CC BY 4.0, trimmed.',
+        credits: [['Irisan video', 'https://derpynewb.github.io/programmatic-video-editing/#irisan'], ['Bangkusay video', 'https://derpynewb.github.io/programmatic-video-editing/#bangkusay'], ['Corregidor video', 'https://derpynewb.github.io/programmatic-video-editing/#corregidor'], ['Music source', 'https://commons.wikimedia.org/?curid=200679461']]
+      },
+      {
+        src: 'video/demo-maps.mp4', poster: 'img/demo-maps.webp', w: 1280, h: 720, name: '3D battle maps',
+        label: 'Ten-second style demo: three vertical videos side by side show the coast of Leyte, the volcanoes of Bataan, and the walled city of Manila, each in 3D',
+        caption: 'Fronts, routes and units move over real terrain and real city streets. From the battles of Leyte, Bataan and Manila. Music: “Dramatic Action” by tyops, CC BY 4.0, trimmed.',
+        credits: [['Leyte video', 'https://derpynewb.github.io/programmatic-video-editing/#leyte'], ['Bataan video', 'https://derpynewb.github.io/programmatic-video-editing/#bataan'], ['Manila video', 'https://derpynewb.github.io/programmatic-video-editing/#manila'], ['Music source', 'https://freesound.org/people/tyops/sounds/588709']]
+      },
+      {
+        src: 'video/demo-people.mp4', poster: 'img/demo-people.webp', w: 1280, h: 720, name: 'Low-poly people',
+        label: 'Ten-second style demo: low-poly people in a street and a bank in 1852, a plaza in 1912, and a street in Makati today',
+        caption: 'People built in code walk through Manila in 1852 and 1912, and through Makati today. From the history of BPI. Music: “Ambient Piano Music #4” by benpm, CC BY 4.0, trimmed.',
+        credits: [['BPI video', 'https://derpynewb.github.io/programmatic-video-editing/#bpi'], ['Music source', 'https://freesound.org/people/benpm/sounds/320603']]
+      },
+      {
+        src: 'video/demo-flat.mp4', poster: 'img/demo-flat.webp', w: 1280, h: 720, name: 'Flat infographic',
+        label: 'Ten-second style demo: a timeline of Magellan’s voyage, then a diagram of the landing at Mactan with one dot for every ten men',
+        caption: 'Dates, dots and old pictures explain a battle without any scenery. From the Battle of Mactan. Music: “Where is the enemy?!” by code_box, CC0, trimmed.',
+        credits: [['Mactan video', 'https://derpynewb.github.io/programmatic-video-editing/#mactan'], ['Music source', 'https://freesound.org/people/code_box/sounds/521374']]
+      },
+      {
+        src: 'video/demo-footage.mp4', poster: 'img/demo-footage.webp', w: 1280, h: 720, name: 'Real footage with graphics',
+        label: 'Ten-second style demo: clips of the pyramids at Giza with large numbers on screen say that nobody built anything taller for more than 3,700 years',
+        caption: 'Openly licensed clips and photos, with numbers that land on the cuts. From the Great Pyramid in numbers. Music: “Cinematic Documentary Ambient” by UNIVERSFIELD, CC BY 4.0, trimmed.',
+        credits: [['Great Pyramid video', 'https://derpynewb.github.io/programmatic-video-editing/#giza'], ['Music source', 'https://freesound.org/people/UNIVERSFIELD/sounds/711635']]
       }
     ],
     stack: ['Python', 'Blender', 'Unreal Engine', 'FFmpeg', 'Manim'],
