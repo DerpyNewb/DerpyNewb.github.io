@@ -25,7 +25,7 @@ export const CASES = [
         alt: 'The demo with the CRM switched off. One lead is saved in the CRM, one waits to be tried again, and a third waits for a person to decide.',
         line: 'Takes a message from a contact form to the CRM, with an AI score and a person’s approval on the way. When something breaks, the lead waits instead of getting lost.',
         problem: 'A lead that arrives while the CRM is down is easy to lose, and sending everything again can leave two copies of the same contact or task.',
-        constraints: 'It has run against a stand-in for HubSpot, not a real account yet. The company, the people and their messages are made up.',
+        constraints: 'It has delivered two test leads to a real HubSpot account, one of them after its key stopped working for a while. The company, the people and their messages are made up.',
         decisions: [
           'A person approves every lead. The AI only suggests a score, and it has to quote the words it is based on.',
           'When the CRM is down, the work is tried again after 2 minutes, then 4, then 8. The third failure sends one alert.',
@@ -38,28 +38,28 @@ export const CASES = [
           { x: 86.5, y: 27, t: 'Nothing twice', d: 'The CRM holds the one lead that got through before the switch.' },
           { x: 30, y: 68, t: 'Waiting, not lost', d: 'The second lead shows when it will be tried again.' }
         ],
-        stack: ['n8n', 'Python', 'Docker', 'PostgreSQL', 'SQLite', 'Gemini', 'HubSpot adapter'],
+        stack: ['n8n', 'Python', 'Docker', 'PostgreSQL', 'SQLite', 'Gemini', 'HubSpot'],
         links: [['Try the demo', 'https://derpynewb.github.io/lead-crm-automation/'], ['Watch a video of the first version', 'https://youtu.be/FQTKF4tTyXI'], ['Source on GitHub', 'https://github.com/DerpyNewb/lead-crm-automation']]
       },
       {
         // facts: Code Projects/support-agent/README.md
         id: 'support-agent', name: 'Support agent with sources', kind: 'AI agent, interactive demo',
-        img: 'support-agent', w: 1400, h: 954,
-        alt: 'A question about delivery to Sagada, the answer with two numbered sources and one of them open, and the steps the agent took beside it.',
+        img: 'support-agent', w: 1400, h: 960,
+        alt: 'A question about delivery to Sagada, the answer with its numbered source open below it, and the steps the agent took beside it.',
         line: 'Answers customers of a made-up camping gear shop, shows the handbook section behind each answer, and passes on what it can’t answer to a person.',
         problem: 'An AI can sound just as sure when it gets a price or a rule wrong, and the customer has no way to tell.',
-        constraints: 'The shop, its rules and its stock are made up. The demo plays back recorded answers, because the live agent is not online yet.',
+        constraints: 'The shop, its rules and its stock are made up. The live agent takes 100 questions a day, and after that the demo plays back recorded answers.',
         decisions: [
           'Code works out every price, and checks the stock again when the customer confirms.',
           'Every number written in digits must come from a cited section, a stock result or the question. If it doesn’t, the reply is not sent.',
           'The agent has no tool for refunds or discounts, so no message can talk it into giving one.',
-          'It passed 46 of 50 test questions that were not used for tuning. The demo lists all 50, with the four it failed first.'
+          'It passed 47 of 50 test questions that were not used for tuning. The demo lists all 50, with the three it failed first.'
         ],
         pins: [
-          { x: 28.8, y: 43.8, t: 'Numbered sources', d: 'Each fact links to the handbook section it came from.' },
-          { x: 20, y: 63, t: 'The rule itself', d: 'The section opens under the answer, so a customer can read it.' },
-          { x: 76, y: 76.5, t: 'Checked before sending', d: 'Code compares the numbers and sources with the evidence.' },
-          { x: 65.8, y: 96.8, t: 'Cost per answer', d: 'Worked out from the words read and written, at Cloudflare’s price.' }
+          { x: 17.5, y: 52.6, t: 'Numbered sources', d: 'Each fact links to the handbook section it came from.' },
+          { x: 18.3, y: 71.5, t: 'The rule itself', d: 'The section opens under the answer, so a customer can read it.' },
+          { x: 74.6, y: 79.3, t: 'Checked before sending', d: 'Code compares the numbers and sources with the evidence.' },
+          { x: 95, y: 90.8, t: 'Cost per answer', d: 'Worked out from the words read and written, at Cloudflare’s price.' }
         ],
         stack: ['JavaScript', 'Cloudflare Workers', 'D1', 'Gemma 4', 'MCP'],
         links: [['Open the demo', 'https://derpynewb.github.io/support-agent/'], ['Source on GitHub', 'https://github.com/DerpyNewb/support-agent']]
