@@ -1,22 +1,69 @@
 // Pin x and y are percentages of the image. late-trip and job-tracker come from the approved preview's cases.js.
 export const CASES = [
   {
-    // the five automation projects; dashboard, lead-crm and job-posting-triage text comes from the old More tools cards
-    id: 'automation', no: '01', name: 'Automation portfolio', kind: 'Five automation projects', year: '2026',
-    img: 'late-trip', w: 580, h: 350, wide: true,
-    line: 'Five tools for desk work that repeats every day: dispatch alerts, job mail, property reports, new leads and job postings.',
-    problem: 'The same desk work comes back every day: watching trips for late pickups, sorting job mail, pulling property-management reports together, handling new leads and logging job postings.',
+    // the six automation projects; dashboard and job-posting-triage text comes from the old More tools cards
+    id: 'automation', no: '01', name: 'Automation portfolio', kind: 'Six automation projects', year: '2026',
+    img: 'lead-crm', w: 1400, h: 1344, wide: true,
+    line: 'Six tools for desk work that repeats every day: new leads, customer questions, dispatch alerts, job mail, property reports and job postings.',
+    problem: 'The same desk work comes back every day: handling new leads, answering the same customer questions, watching trips for late pickups, sorting job mail, pulling property-management reports together and logging job postings.',
     constraints: 'The demos run on made-up data, and the inbox triage has been tested on fictional mail only. Where an AI model is involved, its answer is never used as it comes.',
     decisions: [
+      'Lead-to-CRM: a person approves each lead, and one that can’t be delivered waits for the CRM instead of getting lost.',
+      'Support agent: a reply with a number it can’t back up is not sent.',
       'Late-trip monitor: a driver who goes quiet is shown as having no recent update, never as late.',
       'Inbox triage: a check rejects made-up quotes, bad dates and unknown categories before the tracker changes.',
-      'Lead-to-CRM: a person approves each AI assessment before the contact, task and email campaign go out.',
       'Job posting triage: a posting that fails validation is logged as a failure instead of reaching the sheet.'
     ],
     pins: [],
-    stack: ['Python', 'n8n', 'Gemini', 'SQLite', 'JavaScript'],
-    links: [['Late-trip monitor', '#late-trip'], ['Inbox triage', '#inbox-triage'], ['Operations dashboard', '#operations-dashboard'], ['Lead-to-CRM', '#lead-crm'], ['Job posting triage', '#job-posting-triage']],
+    stack: ['Python', 'n8n', 'Docker', 'Gemini', 'Cloudflare Workers', 'SQLite', 'JavaScript'],
+    links: [['Lead-to-CRM', '#lead-crm'], ['Support agent', '#support-agent'], ['Late-trip monitor', '#late-trip'], ['Inbox triage', '#inbox-triage'], ['Operations dashboard', '#operations-dashboard'], ['Job posting triage', '#job-posting-triage']],
     projects: [
+      {
+        // facts: Code Projects/lead-crm-automation/README.md
+        id: 'lead-crm', name: 'Lead-to-CRM automation', kind: 'Automation in n8n and Python, interactive demo',
+        img: 'lead-crm', w: 1400, h: 1344,
+        alt: 'The demo with the CRM switched off. One lead is saved in the CRM, one waits to be tried again, and a third waits for a person to decide.',
+        line: 'Takes a message from a contact form to the CRM, with an AI score and a person’s approval on the way. When something breaks, the lead waits instead of getting lost.',
+        problem: 'A lead that arrives while the CRM is down is easy to lose, and sending everything again can leave two copies of the same contact or task.',
+        constraints: 'It has run against a stand-in for HubSpot, not a real account yet. The company, the people and their messages are made up.',
+        decisions: [
+          'A person approves every lead. The AI only suggests a score, and it has to quote the words it is based on.',
+          'When the CRM is down, the work is tried again after 2 minutes, then 4, then 8. The third failure sends one alert.',
+          'If the CRM’s reply to a new task gets lost, the program stops and asks a person to look, because sending it again could make a second task.',
+          'When the AI is down, the lead still reaches a person, without a score.'
+        ],
+        pins: [
+          { x: 59.6, y: 24.2, t: 'A trick that fails', d: 'The message orders the AI to approve it. The AI finds no real request, and only a person can approve.' },
+          { x: 64.9, y: 8, t: 'Switch off the CRM', d: 'A visitor can break the CRM, its replies or the AI check, and watch what happens.' },
+          { x: 86.5, y: 27, t: 'Nothing twice', d: 'The CRM holds the one lead that got through before the switch.' },
+          { x: 30, y: 68, t: 'Waiting, not lost', d: 'The second lead shows when it will be tried again.' }
+        ],
+        stack: ['n8n', 'Python', 'Docker', 'PostgreSQL', 'SQLite', 'Gemini', 'HubSpot adapter'],
+        links: [['Try the demo', 'https://derpynewb.github.io/lead-crm-automation/'], ['Watch a video of the first version', 'https://youtu.be/FQTKF4tTyXI'], ['Source on GitHub', 'https://github.com/DerpyNewb/lead-crm-automation']]
+      },
+      {
+        // facts: Code Projects/support-agent/README.md
+        id: 'support-agent', name: 'Support agent with sources', kind: 'AI agent, interactive demo',
+        img: 'support-agent', w: 1400, h: 954,
+        alt: 'A question about delivery to Sagada, the answer with two numbered sources and one of them open, and the steps the agent took beside it.',
+        line: 'Answers customers of a made-up camping gear shop, shows the handbook section behind each answer, and passes on what it can’t answer to a person.',
+        problem: 'An AI can sound just as sure when it gets a price or a rule wrong, and the customer has no way to tell.',
+        constraints: 'The shop, its rules and its stock are made up. The demo plays back recorded answers, because the live agent is not online yet.',
+        decisions: [
+          'Code works out every price, and checks the stock again when the customer confirms.',
+          'Every number written in digits must come from a cited section, a stock result or the question. If it doesn’t, the reply is not sent.',
+          'The agent has no tool for refunds or discounts, so no message can talk it into giving one.',
+          'It passed 46 of 50 test questions that were not used for tuning. The demo lists all 50, with the four it failed first.'
+        ],
+        pins: [
+          { x: 28.8, y: 43.8, t: 'Numbered sources', d: 'Each fact links to the handbook section it came from.' },
+          { x: 20, y: 63, t: 'The rule itself', d: 'The section opens under the answer, so a customer can read it.' },
+          { x: 76, y: 76.5, t: 'Checked before sending', d: 'Code compares the numbers and sources with the evidence.' },
+          { x: 65.8, y: 96.8, t: 'Cost per answer', d: 'Worked out from the words read and written, at Cloudflare’s price.' }
+        ],
+        stack: ['JavaScript', 'Cloudflare Workers', 'D1', 'Gemma 4', 'MCP'],
+        links: [['Open the demo', 'https://derpynewb.github.io/support-agent/'], ['Source on GitHub', 'https://github.com/DerpyNewb/support-agent']]
+      },
       {
         id: 'late-trip', name: 'Late-trip monitor', kind: 'Web app, interactive demo',
         img: 'late-trip', w: 580, h: 350,
@@ -76,12 +123,6 @@ export const CASES = [
         line: "Turns a made-up property manager's CSV exports into one dashboard for maintenance, leasing and finance.",
         stack: ['Python', 'SQLite', 'JavaScript'],
         links: [['Watch the demo video', 'https://youtu.be/l6K9MAj0voo'], ['Source on GitHub', 'https://github.com/DerpyNewb/business-operations-dashboard']]
-      },
-      {
-        id: 'lead-crm', name: 'Lead-to-CRM automation', kind: 'Automation, Python and n8n',
-        line: 'Lead handling for a made-up property manager. A person approves each AI assessment before the contact, task and email campaign go out.',
-        stack: ['Python', 'SQLite', 'n8n', 'HubSpot and Instantly adapters'],
-        links: [['Watch the demo video', 'https://youtu.be/FQTKF4tTyXI'], ['Source on GitHub', 'https://github.com/DerpyNewb/lead-crm-automation']]
       },
       {
         id: 'job-posting-triage', name: 'Job posting triage in n8n', kind: 'Automation, n8n workflow',

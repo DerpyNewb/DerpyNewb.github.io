@@ -134,7 +134,7 @@ describe('automation portfolio case', () => {
   const html = render('index');
   it('is case 01 with each project as its own heading and anchor', () => {
     expect(html).toContain('id="automation"');
-    for (const [id, name] of [['late-trip', 'Late-trip monitor'], ['inbox-triage', 'Inbox triage'], ['operations-dashboard', 'Business operations dashboard'], ['lead-crm', 'Lead-to-CRM automation'], ['job-posting-triage', 'Job posting triage in n8n']]) {
+    for (const [id, name] of [['late-trip', 'Late-trip monitor'], ['inbox-triage', 'Inbox triage'], ['operations-dashboard', 'Business operations dashboard'], ['lead-crm', 'Lead-to-CRM automation'], ['support-agent', 'Support agent with sources'], ['job-posting-triage', 'Job posting triage in n8n']]) {
       expect(html, id).toMatch(new RegExp(`<article[^>]*id="${id}"`));
       expect(html, name).toMatch(new RegExp(`<h3[^>]*>${name}</h3>`));
     }

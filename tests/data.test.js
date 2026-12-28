@@ -14,9 +14,9 @@ describe('case files', () => {
     expect(CASES.map(c => c.id)).toEqual(['automation', 'video-editing', 'tools', 'this-site']);
     expect(CASES.map(c => c.no)).toEqual(['01', '02', '03', '04']);
   });
-  it('group the five automation projects in case 01, keeping the old anchors', () => {
+  it('group the six automation projects in case 01, keeping the old anchors', () => {
     expect(CASES[0].name).toBe('Automation portfolio');
-    expect(CASES[0].projects.map(p => p.id)).toEqual(['late-trip', 'inbox-triage', 'operations-dashboard', 'lead-crm', 'job-posting-triage']);
+    expect(CASES[0].projects.map(p => p.id)).toEqual(['lead-crm', 'support-agent', 'late-trip', 'inbox-triage', 'operations-dashboard', 'job-posting-triage']);
     expect(CASES[2].name).toBe('Created software');
     expect(CASES[2].projects.map(p => p.id)).toEqual(['job-tracker', 'rust-calculator', 'sql-agent', 'gameplay-qa']);
     for (const p of CASES.flatMap(c => c.projects || [])) { expect(p.line, p.id).toBeTruthy(); expect(p.stack.length, p.id).toBeGreaterThan(0); expect(p.links.length, p.id).toBeGreaterThan(0); }

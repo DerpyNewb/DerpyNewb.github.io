@@ -6,12 +6,12 @@ export const PERSON = {
   github: 'https://github.com/DerpyNewb',
   githubLabel: 'github.com/DerpyNewb',
   resumeHref: '#resumes',
-  updated: 'Updated 27 December 2026.'
+  updated: 'Updated 28 December 2026.'
 };
 
 export const FOCUS = [
-  { name: 'AI engineering', href: '#sql-agent' },
-  { name: 'AI automation', href: '#inbox-triage' },
+  { name: 'AI engineering', href: '#support-agent' },
+  { name: 'AI automation', href: '#lead-crm' },
   { name: 'Game and XR', href: 'mods.html' },
   { name: 'AI video', href: '#video' },
   { name: 'Videos made with code', href: '#video-editing' },
