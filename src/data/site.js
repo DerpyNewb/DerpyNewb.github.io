@@ -1,11 +1,11 @@
 export const PERSON = {
   name: 'Yohann Mar Gayao',
-  tagline: 'Data, automation and QA tools, and videos made with code.',
-  roleLine: 'Open to AI engineering, AI automation, game and XR development, AI video, data analysis and QA roles, working remotely from Baguio City, Philippines.',
+  tagline: 'AI agents and workflow automation, built in Python and JavaScript.',
+  roleLine: 'Open to AI automation and AI engineering roles, working remotely from Baguio City, Philippines. I’ve also built XR training, game mods and videos made with code.',
   email: 'yohanng500@gmail.com',
   github: 'https://github.com/DerpyNewb',
   githubLabel: 'github.com/DerpyNewb',
-  resumeHref: '#resumes',
+  resumeHref: 'resumes/Yohann_Mar_Gayao_Resume.pdf',
   updated: 'Updated 28 December 2026.'
 };
 
@@ -31,8 +31,8 @@ export const NAV = [
 export const EXPERIENCE = [
   { when: 'Apr 2025 to Aug 2026', title: 'Project Assistant, Project CrimeXPerience', where: 'University of the Cordilleras, funded by the Philippine Department of Science and Technology',
     did: 'Worked on a crime scene training simulation in AR and VR, made in Unity. Built its scoring, evidence and photography systems, and an AI witness that students question out loud. Also cut its AI cloud costs by 45%.' },
-  { when: 'Since 2020', title: 'Total War: WARHAMMER III mods', where: 'Steam Workshop',
-    did: 'Six mods on the Workshop, with about 101,000 subscriptions on 28 December 2026.', link: ['Open the mods page', 'mods.html'] },
+  { when: 'Since 2020', title: 'Total War mods', where: 'Steam Workshop',
+    did: 'Six mods for Total War: WARHAMMER III on the Workshop, with about 101,000 subscriptions on 28 December 2026.', link: ['Open the mods page', 'mods.html'] },
   { when: 'Apr to Nov 2024', title: 'Trainee, Accenture and TESDA', where: 'Java software development, then data analytics',
     did: 'Wrote SQL queries and joined code reviews at Accenture. At TESDA, cleaned datasets, ran statistical analyses and built dashboards.' },
   { when: '2020 to 2024', title: 'Computer Science, Artificial Intelligence', where: 'University of the Cordilleras',
@@ -48,7 +48,7 @@ export const SECTIONS = {
 };
 
 export const RESUMES = [
-  { role: 'General', summary: 'Software developer building AI integrations, XR simulations, Python pipelines and open-source QA tools.', file: 'Yohann_Mar_Gayao_Resume.pdf', sr: 'the general resume' },
+  { role: 'General', summary: 'AI agents, automation, XR simulations and Python tools.', file: 'Yohann_Mar_Gayao_Resume.pdf', sr: 'the general resume' },
   { role: 'AI engineer', summary: 'Building applications with the Gemini and Claude APIs.', file: 'Yohann_Mar_Gayao_Resume_AI_Engineer.pdf', sr: 'the AI engineer resume' },
   { role: 'AI agent engineer', summary: 'Live voice agents with tool calls and access controls.', file: 'Yohann_Mar_Gayao_Resume_AI_Agent_Engineer.pdf', sr: 'the AI agent engineer resume' },
   { role: 'AI automation', summary: 'Workflows in Python, n8n, Claude Code and LLM APIs that check model output before acting on it.', file: 'Yohann_Mar_Gayao_Resume_AI_Automation.pdf', sr: 'the AI automation resume' },

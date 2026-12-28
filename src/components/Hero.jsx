@@ -12,7 +12,7 @@ export default function Hero() {
         <ul className="reach">
           <li><a href={`mailto:${PERSON.email}`}>{PERSON.email}</a></li>
           <li><a href={PERSON.github}>{PERSON.githubLabel}</a></li>
-          <li><a href={PERSON.resumeHref}>Download a resume</a></li>
+          <li><a href={PERSON.resumeHref} download>Download my resume</a></li>
         </ul>
       </div>
       <HeroFocus />

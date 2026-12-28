@@ -7,7 +7,7 @@ export const MODS_PAGE = {
     "text": "Campaign scripts run inside a closed game. There's no test runner, and an error inside a listener gets dropped without a single log line. So the checks run outside it: most of these mods are generated from Python, and their Lua runs under Lua 5.1 against a stubbed campaign before it ships.",
     "facts": "Source and tools only. None of the repos include the game's art."
   },
-  "status": "Statuses as of 22 November 2026.",
+  "status": "Statuses as of 28 December 2026.",
   "mods": [
     {
       "id": "grand-trade-exchange",
@@ -54,13 +54,13 @@ export const MODS_PAGE = {
     {
       "id": "great-guilds",
       "name": "The Great Guilds",
-      "say": "Seven guilds, and every faction of your race earns reputation with them just by playing: trading, fighting, researching, building. Favour buys services, bounties turn into real missions, and the AI factions of your race compete to lead each guild. Ten races take part, each with its own guild names and services.",
-      "facts": "Python generators, Lua 5.1 · 95 services across the ten races",
+      "say": "Seven guilds, and every faction of your race earns reputation with them just by playing: trading, fighting, researching, building. Favour buys services, bounties turn into real missions, and the AI factions of your race compete to lead each guild. Twelve races take part, each with its own guild names and services.",
+      "facts": "Python generators, Lua 5.1 · 104 services across the twelve races",
       "ledger": [
         {
           "done": true,
           "label": "Checked",
-          "text": "Playable, and tested live in Chaos Dwarf and Empire campaigns. A mutation script breaks the rules 284 ways, and a harness has to catch every one."
+          "text": "Playable, and tested live in Chaos Dwarf, Empire, Tomb Kings and Norsca campaigns. A mutation script breaks the rules 328 ways, and a harness has to catch every one."
         },
         {
           "done": false,
@@ -112,7 +112,7 @@ export const MODS_PAGE = {
         {
           "done": true,
           "label": "Checked",
-          "text": "A harness loads the real modules against a stubbed battle and presses keys frame by frame: 726 tests. A two-machine simulation adds 49 more. Out as a beta on the Steam Workshop."
+          "text": "A harness loads the real modules against a stubbed battle and presses keys frame by frame: 773 tests. A two-machine simulation adds 49 more. Out as a beta on the Steam Workshop."
         },
         {
           "done": false,
@@ -134,7 +134,7 @@ export const MODS_PAGE = {
     {
       "id": "artillery-on-walls",
       "name": "Artillery on Walls",
-      "say": "Puts artillery on settlement walls in siege battles. Select a battery and right-click a wall section, as you would with infantry, and the guns climb the stairs, take the wall slots and fire from the walkway. 50 of the base game's units can go up, while guns drawn by animals stay on the ground. It switches itself off in multiplayer and on any game build it wasn't written for.",
+      "say": "Puts artillery on settlement walls in siege battles. Select a battery and right-click a wall section, as you would with infantry, and the guns climb the stairs, take the wall slots and fire from the walkway. 50 of the base game's units can go up, and 8 more, whose guns are drawn by animals, fire from the middle of the walkway. It switches itself off in multiplayer and on any game build it wasn't written for.",
       "facts": "Lua 5.1, memreader Plus, a Python generator · 21 small machine-code patches to the running game",
       "ledger": [
         {
@@ -163,7 +163,7 @@ export const MODS_PAGE = {
       "id": "hashut-legendary-lords",
       "name": "Hashut's Legendary Lords: the tools",
       "say": "The build and audit tools behind a Chaos Dwarf mod that gives each house its own legendary lords, a fifth tier for the Tower of Zharr, a naval horde, and 46 alternative victory routes across 13 houses. The repo holds the tools; the mod itself is on the Workshop.",
-      "facts": "38 Python tools, about 17,000 lines · the mod: 152 DB tables, 77 Lua scripts",
+      "facts": "41 Python tools, about 19,000 lines · the mod: 152 DB tables, 77 Lua scripts",
       "ledger": [
         {
           "done": true,

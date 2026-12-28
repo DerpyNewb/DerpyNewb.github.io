@@ -67,4 +67,7 @@ describe('site data', () => {
     expect(NAV.map(n => n.href)).toEqual(['#start', '#resumes', '#tools', '#video', 'mods.html']);
     expect(PERSON.name).toBe('Yohann Mar Gayao');
   });
+  it('downloads the general resume from the header', () => {
+    expect(PERSON.resumeHref).toBe(`resumes/${RESUMES[0].file}`);
+  });
 });

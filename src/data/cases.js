@@ -46,7 +46,7 @@ export const CASES = [
           'Any number written in digits has to come from a cited section, a stock result or the question. A reply that fails this check twice goes to a person.',
           'It has no tool for refunds or discounts, so no message can talk it into giving one.'
         ],
-        tested: 'It passed 47 of 50 test questions that weren’t used for tuning, and the demo lists all 50 with their answers. The live agent takes 100 questions a day, then the demo plays back recorded answers.',
+        tested: 'It passed 58 of 60 test questions that weren’t used for tuning, and the demo lists all 60 with their answers. The live agent takes 100 questions a day, then the demo plays back recorded answers.',
         pins: [
           { x: 17.5, y: 52.6, t: 'Numbered sources', d: 'Each fact links to the handbook section it came from.' },
           { x: 18.3, y: 71.5, t: 'The rule itself', d: 'The section opens under the answer for the customer to read.' },
