@@ -4,6 +4,7 @@ import { CASES } from '../src/data/cases.js';
 import { RESUMES, ADS, MOD_LINKS, NAV, PERSON } from '../src/data/site.js';
 import * as SITE from '../src/data/site.js';
 import { MODS_PAGE } from '../src/data/mods.js';
+import { DEMOS } from '../src/data/videos.js';
 
 const MOD_ANCHORS = ['grand-trade-exchange', 'iron-court', 'great-guilds', 'house-ancillaries',
   'third-person-battles', 'artillery-on-walls', 'hashut-legendary-lords', 'resource-overhaul'];
@@ -49,11 +50,11 @@ describe('site data', () => {
     for (const r of RESUMES) expect(existsSync(`public/resumes/${r.file}`), r.file).toBe(true);
   });
   it('points every image at a file that exists', () => {
-    for (const name of [...CASES.map(c => c.img), ...CASES.flatMap(c => c.projects || []).map(q => q.img).filter(Boolean), ...CASES.map(c => c.before).filter(Boolean), ADS.img])
+    for (const name of [...CASES.map(c => c.img), ...CASES.flatMap(c => c.projects || []).map(q => q.img).filter(Boolean), ...CASES.map(c => c.before).filter(Boolean), ...CASES.flatMap(c => c.versions || []).map(v => v.img), ...CASES.filter(c => c.stage !== 'video').map(c => `stage-${c.stage}`), ADS.img])
       expect(img(name), name).toBe(true);
   });
   it('points every clip and its poster at a file that exists', () => {
-    for (const clip of CASES.flatMap(c => c.clips ?? [])) for (const f of [clip.src, clip.poster]) expect(existsSync(`public/${f}`), f).toBe(true);
+    for (const clip of DEMOS) for (const f of [clip.src, clip.poster]) expect(existsSync(`public/${f}`), f).toBe(true);
   });
   it('keeps the mods anchors in order on both pages', () => {
     expect(MOD_LINKS.map(m => m.anchor)).toEqual(MOD_ANCHORS);

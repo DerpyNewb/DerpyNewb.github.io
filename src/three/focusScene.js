@@ -1,44 +1,8 @@
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { CORAL, CREAM, INK, MONO, SANS, at, box, decal, extrude, fonts, image, make, mat, mountScene, picture, rounded, shade, tube } from './kit.js';
 
-const CORAL = '#ff8a66', CREAM = '#f2f0ed', INK = '#161619', MONO = '"JetBrains Mono", monospace', SANS = '"Schibsted Grotesk", sans-serif';
 const RADIUS = 2.05, HOLD = 4200;
-
-const mat = (color, roughness = 0.5, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
-const make = () => ({ coral: mat(CORAL, 0.42), cream: mat('#e9e5df', 0.5), slate: mat('#3c3c45', 0.42, 0.25), dark: mat('#2a2a31', 0.42, 0.15), metal: mat('#b9b6b2', 0.25, 1) });
-const box = (w, h, d, m, r = 0.03) => new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 4, Math.min(r, w / 2.01, h / 2.01, d / 2.01)), m);
-const at = (o, x, y, z = 0) => { o.position.set(x, y, z); return o; };
-const tube = (points, r, m) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p))), 32, r, 10), m);
-
-function decal(w, h, draw, px = 512) {
-  const c = document.createElement('canvas');
-  c.width = px; c.height = Math.round(px * h / w);
-  const g = c.getContext('2d');
-  draw(g, c.width, c.height);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 8;
-  return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, toneMapped: false }));
-}
-const picture = (w, h, img) => decal(w, h, (g, W, H) => { g.fillStyle = '#0c0c0e'; g.fillRect(0, 0, W, H); g.drawImage(img, 5, 5, W - 10, H - 10); }, 640);
-
-function rounded(w, h, r, tail) {
-  const s = new THREE.Shape(), x = w / 2, y = h / 2;
-  s.moveTo(-x + r, -y);
-  if (tail < 0) { s.lineTo(-x + r + 0.04, -y); s.lineTo(-x + r - 0.02, -y - 0.15); s.lineTo(-x + r + 0.2, -y); }
-  if (tail > 0) { s.lineTo(x - r - 0.2, -y); s.lineTo(x - r + 0.02, -y - 0.15); s.lineTo(x - r - 0.04, -y); }
-  s.lineTo(x - r, -y); s.quadraticCurveTo(x, -y, x, -y + r);
-  s.lineTo(x, y - r); s.quadraticCurveTo(x, y, x - r, y);
-  s.lineTo(-x + r, y); s.quadraticCurveTo(-x, y, -x, y - r);
-  s.lineTo(-x, -y + r); s.quadraticCurveTo(-x, -y, -x + r, -y);
-  return s;
-}
-const extrude = (shape, depth, m, bevel = 0.02) => {
-  const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 4, curveSegments: 16 });
-  geo.translate(0, 0, -depth / 2);
-  return new THREE.Mesh(geo, m);
-};
 
 function chat(m) {
   const g = new THREE.Group();
@@ -192,19 +156,20 @@ function bug(m) {
   return { g, tick(t, k) { legs.forEach((l, i) => { l.rotation.z = Math.sin(t * 7 + i * 2.1) * 0.1 * k; }); lens.position.x = 0.06 + Math.sin(t * 0.9) * 0.05; lens.position.y = 0.04 + Math.cos(t * 0.7) * 0.03; } };
 }
 
-const image = url => new THREE.ImageLoader().loadAsync(url);
+export async function createFocusScene(container, { onFocus = () => {}, onHand = () => {}, onLost } = {}) {
+  const [ad, map] = await Promise.all([image('img/mistline.webp'), image('img/style-demo.webp'), fonts()]);
+  const target = new THREE.Vector3(0, 0.3, 0.1);
+  let turn = 0, goal = 0, clock = 0, since = 0, front = 0, auto = true, drag = null;
 
-export async function createFocusScene(container, { onFocus = () => {}, onHand = () => {}, onLost = () => {} } = {}) {
-  const [ad, map] = await Promise.all([image('img/mistline.webp'), image('img/style-demo.webp'), document.fonts?.load(`600 40px ${SANS}`), document.fonts?.load(`600 40px ${MONO}`)]);
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.toneMapping = THREE.NeutralToneMapping;
-  renderer.shadowMap.enabled = true;
-  const scene = new THREE.Scene(), pmrem = new THREE.PMREMGenerator(renderer), room = new RoomEnvironment();
-  scene.environment = pmrem.fromScene(room, 0.04).texture;
-  scene.environmentIntensity = 0.55;
-  room.dispose(); pmrem.dispose();
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.3, 40), target = new THREE.Vector3(0, 0.3, 0.1);
+  const stage = mountScene(container, { target, onLost,
+    look(camera, px, py) { camera.position.set(px * 0.5, 4.45 - py * 0.35, 7.9); camera.lookAt(target); },
+    tick(dt, px) {
+      clock += dt; since += dt * 1000;
+      if (auto && !drag && since > HOLD) show((front + 1) % things.length);
+      turn += (goal - turn) * (1 - Math.exp((drag?.moved ? -14 : -4) * dt));
+      pose(px);
+    } });
+  const { scene, canvas } = stage;
 
   const m = make(), table = new THREE.Group();
   const disc = new THREE.Mesh(new THREE.CylinderGeometry(2.95, 2.95, 0.1, 128), mat('#1d1d21', 0.6, 0.1));
@@ -214,18 +179,9 @@ export async function createFocusScene(container, { onFocus = () => {}, onHand =
   scene.add(disc, rim, table);
   const things = [chat(m), flow(m), headset(m), clapper(m, ad), editor(m, map), bug(m), chart(m)];
   const STEP = Math.PI * 2 / things.length;
-  things.forEach((o, i) => { o.g.userData.index = i; table.add(o.g); o.g.traverse(x => { if (x.isMesh && !x.material.transparent && !x.material.isMeshBasicMaterial) x.castShadow = x.receiveShadow = true; }); });
+  things.forEach((o, i) => { o.g.userData.index = i; table.add(o.g); shade(o.g); });
 
-  const key = new THREE.DirectionalLight('#ffe9dd', 2.6);
-  key.position.set(3.2, 6, 4.5); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.normalBias = 0.02; key.shadow.bias = -0.0004; key.shadow.radius = 4;
-  Object.assign(key.shadow.camera, { left: -3.6, right: 3.6, top: 3.6, bottom: -3.6, near: 1, far: 14 });
-  const back = new THREE.DirectionalLight('#ffb59c', 1.1); back.position.set(-4, 3, -5);
-  scene.add(key, back);
-
-  container.appendChild(renderer.domElement);
-  let turn = 0, goal = 0, clock = 0, last = 0, since = 0, front = 0, auto = true, mx = 0, my = 0, px = 0, py = 0, running = true, drag = null;
-
-  function pose() {
+  function pose(px = 0) {
     things.forEach((o, i) => {
       const a = i * STEP - turn, k = THREE.MathUtils.smoothstep(Math.cos(a), 0.55, 1);
       o.g.position.set(Math.sin(a) * RADIUS * 1.14, 0.004, Math.cos(a) * RADIUS);
@@ -234,11 +190,6 @@ export async function createFocusScene(container, { onFocus = () => {}, onHand =
       o.tick(clock, k);
     });
   }
-  function look() {
-    camera.position.set(px * 0.5, 4.45 - py * 0.35, 7.9);
-    camera.lookAt(target);
-  }
-  const size = () => { const r = container.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); };
   function show(i, byHand) {
     const n = things.length;
     if (byHand) { auto = false; onHand(); }
@@ -247,29 +198,11 @@ export async function createFocusScene(container, { onFocus = () => {}, onHand =
     goal = (now + THREE.MathUtils.euclideanModulo(i - now + (n - 1) / 2, n) - (n - 1) / 2) * STEP;
     if (i !== front) onFocus(front = i);
   }
-  const loop = now => {
-    const dt = Math.min((now - (last || now)) / 1000, 0.1);
-    last = now; clock += dt; since += dt * 1000;
-    if (auto && !drag && since > HOLD) show((front + 1) % things.length);
-    turn += (goal - turn) * (1 - Math.exp((drag?.moved ? -14 : -4) * dt));
-    px += (mx - px) * (1 - Math.exp(-3 * dt)); py += (my - py) * (1 - Math.exp(-3 * dt));
-    pose(); look(); renderer.render(scene, camera);
-  };
 
-  const onPointer = e => { if (e.pointerType !== 'mouse') return; mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; };
-  const ray = new THREE.Raycaster(), spot = new THREE.Vector2();
-  const hit = e => {
-    const r = renderer.domElement.getBoundingClientRect();
-    ray.setFromCamera(spot.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), camera);
-    let o = ray.intersectObjects(table.children)[0]?.object;
-    while (o && o.userData.index === undefined) o = o.parent;
-    return o?.userData.index;
-  };
-  const canvas = renderer.domElement;
   let dragged = false;
   canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, goal, moved: false }; dragged = false; });
   canvas.addEventListener('pointermove', e => {
-    if (!drag) { canvas.style.cursor = hit(e) === undefined ? '' : 'pointer'; return; }
+    if (!drag) { canvas.style.cursor = stage.hit(e, table.children) === undefined ? '' : 'pointer'; return; }
     const dx = e.clientX - drag.x;
     if (!drag.moved && Math.abs(dx) < 8) return;
     if (!drag.moved) { drag.moved = dragged = true; canvas.setPointerCapture(e.pointerId); }
@@ -282,29 +215,14 @@ export async function createFocusScene(container, { onFocus = () => {}, onHand =
   };
   canvas.addEventListener('pointerup', release);
   canvas.addEventListener('pointercancel', release);
-  canvas.addEventListener('click', e => { const i = dragged ? undefined : hit(e); if (i !== undefined) show(i, true); });
-  canvas.addEventListener('webglcontextlost', onLost);
-  addEventListener('pointermove', onPointer);
-  addEventListener('resize', size);
-  size(); pose(); look();
-  const io = new IntersectionObserver(([e]) => { last = 0; renderer.setAnimationLoop(running && e.isIntersecting ? loop : null); });
-  io.observe(container);
+  canvas.addEventListener('click', e => { const i = dragged ? undefined : stage.hit(e, table.children); if (i !== undefined) show(i, true); });
+  pose();
+  stage.start();
 
-  const stop = () => { running = false; io.disconnect(); renderer.setAnimationLoop(null); };
-  const controls = { target, minDistance: 5, maxDistance: 12, autoRotateSpeed: 2, update() { camera.lookAt(target); } };
   return {
     show: i => show(i, true),
     auto(on) { auto = on; since = 0; },
-    dispose() {
-      stop();
-      canvas.removeEventListener('webglcontextlost', onLost);
-      removeEventListener('resize', size);
-      removeEventListener('pointermove', onPointer);
-      scene.traverse(o => { o.geometry?.dispose(); o.material?.map?.dispose(); o.material?.dispose(); });
-      scene.environment.dispose(); key.dispose(); renderer.dispose();
-      renderer.domElement.remove();
-    },
-    debug: { renderer, scene, camera, controls, stop, frame() { renderer.render(scene, camera); return renderer.domElement.toDataURL(); },
-      set(i, t = 0) { turn = goal = i * STEP; clock = t; px = py = 0; pose(); look(); } }
+    dispose: stage.dispose,
+    debug: { ...stage.debug, set(i, t = 0) { turn = goal = i * STEP; clock = t; pose(); stage.debug.rest(); } }
   };
 }

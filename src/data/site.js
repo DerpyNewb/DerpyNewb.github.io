@@ -27,8 +27,21 @@ export const NAV = [
   { label: 'Total War mods', href: 'mods.html' }
 ];
 
+// facts: Job Hunt/resumes/Yohann_Resume.md; the Steam count is the six Workshop items' current subscriptions, added up
+export const EXPERIENCE = [
+  { when: 'Apr 2025 to Aug 2026', title: 'Project Assistant, Project CrimeXPerience', where: 'University of the Cordilleras, funded by the Philippine Department of Science and Technology',
+    did: 'Worked on a crime scene training simulation in AR and VR, made in Unity. Built its scoring, evidence and photography systems, and an AI witness that students question out loud. Also cut its AI cloud costs by 45%.' },
+  { when: 'Since 2020', title: 'Total War: WARHAMMER III mods', where: 'Steam Workshop',
+    did: 'Six mods on the Workshop, with about 101,000 subscriptions on 28 December 2026.', link: ['Open the mods page', 'mods.html'] },
+  { when: 'Apr to Nov 2024', title: 'Trainee, Accenture and TESDA', where: 'Java software development, then data analytics',
+    did: 'Wrote SQL queries and joined code reviews at Accenture. At TESDA, cleaned datasets, ran statistical analyses and built dashboards.' },
+  { when: '2020 to 2024', title: 'Computer Science, Artificial Intelligence', where: 'University of the Cordilleras',
+    did: 'Led research that compared ways of recording cultural heritage in 3D, using NeRF and photogrammetry. Presented it at PCSC and AUDRN.' }
+];
+
 export const SECTIONS = {
-  work: { title: 'Work', intro: 'Four case files: the problem, the constraints and what was decided.' },
+  experience: { title: 'Experience' },
+  work: { title: 'Work', intro: 'Four case files, with links to the demos, videos and code.' },
   resumes: { title: 'Resumes', intro: 'One page each, as PDFs. Pick the one closest to the role.' },
   video: { title: 'AI video ads', intro: 'Every clip is AI-generated, people included. None of it is client work.' },
   mods: { title: 'Total War: WARHAMMER III mods', intro: 'Eight campaign and battle mods, most generated from Python and tested outside the game.', more: 'Open the mods page' }
@@ -47,7 +60,7 @@ export const RESUMES = [
 
 export const ADS = {
   name: 'Eight spec ads and five Reels', img: 'mistline', w: 1280, h: 720, alt: 'Forested ridges above a sea of cloud at sunrise.',
-  say: "Ads for brands that don't exist, in 16:9, 9:16 and 1:1, made with Google Veo, Gemini Omni and Flow Music and edited in DaVinci Resolve. The styles run from product shots to clay stop-motion and a 1990s TV spot.",
+  say: "Ads for brands that don't exist, in wide, vertical and square formats. The styles run from product shots to clay stop-motion and a 1990s TV spot.",
   stack: ['Veo', 'Gemini Omni', 'Flow Music', 'DaVinci Resolve'],
   links: [['Watch the ads and Reels', 'https://derpynewb.github.io/ai-video-ads/'], ['Source on GitHub', 'https://github.com/DerpyNewb/ai-video-ads']]
 };

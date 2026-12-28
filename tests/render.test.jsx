@@ -16,7 +16,7 @@ describe('pre-rendered pages', () => {
   }
 });
 
-import { RESUMES, MOD_LINKS, FOCUS } from '../src/data/site.js';
+import { RESUMES, MOD_LINKS, FOCUS, EXPERIENCE } from '../src/data/site.js';
 
 describe('home page', () => {
   const html = render('index');
@@ -40,6 +40,11 @@ describe('home page', () => {
       expect(html, f.name).toContain(`<a href="${f.href}">${f.name}</a>`);
       if (f.href.startsWith('#')) expect(html, f.href).toContain(`id="${f.href.slice(1)}"`);
     }
+  });
+  it('shows the experience before the case files, starting with CrimeXPerience', () => {
+    expect(EXPERIENCE[0].title).toContain('CrimeXPerience');
+    for (const e of EXPERIENCE) expect(html, e.title).toContain(e.title);
+    expect(html.indexOf('id="experience"')).toBeLessThan(html.indexOf('id="start"'));
   });
   it('puts the name in the h1', () => {
     expect(html).toMatch(/<h1[^>]*>Yohann Mar Gayao<\/h1>/);
@@ -156,5 +161,29 @@ describe('created software case', () => {
   });
   it('no longer has a separate More tools section', () => {
     expect(html).not.toContain('More tools');
+  });
+});
+
+import { CASES } from '../src/data/cases.js';
+import { DEMOS, VERTICAL } from '../src/data/videos.js';
+import { LINES } from '../src/three/lineScene.js';
+
+describe('case headers', () => {
+  const html = render('index');
+  it('open every case with a moving scene and a still behind it', () => {
+    expect(CASES.map(c => c.stage)).toEqual(['line', 'video', 'shelf', 'pages']);
+    for (const s of ['line', 'shelf', 'pages']) expect(html, s).toContain(`img/stage-${s}.webp`);
+  });
+  it('run one line per automation project, with a caption for each stop', () => {
+    expect(LINES).toHaveLength(CASES[0].projects.length);
+    CASES[0].projects.forEach((p, i) => { expect(p.run, p.id).toHaveLength(LINES[i].stops.length); for (const s of p.run) expect(html, s).toContain(s); });
+  });
+  it('keep the side links in the order the scene shows the projects', () => {
+    for (const c of [CASES[0], CASES[2]]) expect(c.links.map(l => l[1])).toEqual(c.projects.map(p => `#${p.id}`));
+  });
+  it('credit every demo and link its file, so both work without JavaScript', () => {
+    for (const d of DEMOS) { expect(html, d.name).toContain(`href="${d.src}"`); for (const [, href] of d.credits) expect(html, href).toContain(`href="${href}"`); }
+    expect(DEMOS).toHaveLength(10);
+    expect(new Set(VERTICAL.map(v => v.src)).size).toBe(VERTICAL.length);
   });
 });

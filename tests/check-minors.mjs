@@ -12,8 +12,8 @@ async (page) => {
   {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }); const pg = await ctx.newPage();
     await pg.goto(`${base}?debug&v=${Date.now()}`);
-    await pg.waitForFunction(() => window.debugScene, null, { timeout: 15000 });
-    const frames = async () => { const a = await pg.evaluate(() => window.debugScene.renderer.info.render.frame); await pg.waitForTimeout(500); return (await pg.evaluate(() => window.debugScene.renderer.info.render.frame)) - a; };
+    await pg.waitForFunction(() => window.debugScenes?.hero, null, { timeout: 15000 });
+    const frames = async () => { const a = await pg.evaluate(() => window.debugScenes.hero.renderer.info.render.frame); await pg.waitForTimeout(500); return (await pg.evaluate(() => window.debugScenes.hero.renderer.info.render.frame)) - a; };
     await pg.evaluate(() => scrollTo(0, 3000)); await pg.waitForTimeout(300);
     out.framesWhileAway = await frames();
     await pg.evaluate(() => scrollTo(0, 0)); await pg.waitForTimeout(300);
@@ -23,7 +23,7 @@ async (page) => {
   {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }); const pg = await ctx.newPage();
     await pg.addInitScript(() => { window.__gl = 0; const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { if (/webgl/.test(t)) window.__gl++; return g.call(this, t, ...a); }; });
-    await pg.route('**/img/late-trip.webp', r => r.abort());
+    await pg.route('**/img/mistline.webp', r => r.abort());
     await pg.goto(`${base}?v=${Date.now()}`); await pg.waitForTimeout(2500);
     out.glContextsWhenImageFails = await pg.evaluate(() => window.__gl);
     await ctx.close();

@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import useRise from '../hooks/useRise.js';
 import LinkBar from '../components/LinkBar.jsx';
 import Hero from '../components/Hero.jsx';
+import Experience from '../components/Experience.jsx';
 import CaseIndex from '../components/CaseIndex.jsx';
 import CaseFile from '../components/CaseFile.jsx';
 import Resumes from '../components/Resumes.jsx';
@@ -18,6 +19,7 @@ export default function HomePage() {
       <LinkBar />
       <main>
         <Hero />
+        <Experience />
         <CaseIndex />
         {CASES.map(c => <CaseFile key={c.id} c={c} />)}
         <Resumes />
