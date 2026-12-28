@@ -70,4 +70,12 @@ describe('site data', () => {
   it('downloads the general resume from the header', () => {
     expect(PERSON.resumeHref).toBe(`resumes/${RESUMES[0].file}`);
   });
+  it('gives every mod a Workshop page and a Steam count, and the home page rounds the overall total down', () => {
+    for (const m of MODS_PAGE.mods) {
+      expect(m.subs, m.id).toBeGreaterThan(0);
+      expect(m.links.map(([label]) => label), m.id).toContain('Steam Workshop page');
+    }
+    expect(MODS_PAGE.mods.reduce((sum, m) => sum + m.subs, 0)).toBeLessThan(MODS_PAGE.workshop.subs);
+    expect(SITE.MOD_SUBS).toBe((Math.floor(MODS_PAGE.workshop.subs / 1000) * 1000).toLocaleString('en-US'));
+  });
 });

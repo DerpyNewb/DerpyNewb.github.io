@@ -16,7 +16,7 @@ describe('pre-rendered pages', () => {
   }
 });
 
-import { RESUMES, MOD_LINKS, FOCUS, EXPERIENCE } from '../src/data/site.js';
+import { RESUMES, MOD_LINKS, FOCUS, EXPERIENCE, MOD_SUBS } from '../src/data/site.js';
 
 describe('home page', () => {
   const html = render('index');
@@ -45,6 +45,12 @@ describe('home page', () => {
     expect(EXPERIENCE[0].title).toContain('CrimeXPerience');
     for (const e of EXPERIENCE) expect(html, e.title).toContain(e.title);
     expect(html.indexOf('id="experience"')).toBeLessThan(html.indexOf('id="start"'));
+  });
+  it('offers both demos and the Steam count in the header', () => {
+    const hero = html.slice(html.indexOf('id="top"'), html.indexOf('id="stage"'));
+    for (const href of ['https://derpynewb.github.io/support-agent/', 'https://derpynewb.github.io/lead-crm-automation/'])
+      expect(hero, href).toContain(`href="${href}"`);
+    expect(hero.replace(/<!-- -->/g, '')).toContain(`about ${MOD_SUBS} Steam subscriptions`);
   });
   it('puts the name in the h1', () => {
     expect(html).toMatch(/<h1[^>]*>Yohann Mar Gayao<\/h1>/);
@@ -87,6 +93,11 @@ describe('mods page', () => {
   });
   it('gives each mod an h2 with its name', () => {
     for (const m of MODS_PAGE.mods) expect(html, m.name).toMatch(new RegExp(`<h2[^>]*>${esc(m.name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</h2>`));
+  });
+  it('shows each Workshop mod\'s subscriptions and their total', () => {
+    const text = html.replace(/<!-- -->/g, '');
+    for (const m of MODS_PAGE.mods) expect(text, m.id).toContain(`${m.subs.toLocaleString('en-US')} Steam subscriptions`);
+    expect(text).toContain(`all ${MODS_PAGE.workshop.items} together have ${MODS_PAGE.workshop.subs.toLocaleString('en-US')} subscriptions`);
   });
   it('keeps every ledger row and link', () => {
     for (const m of MODS_PAGE.mods) {

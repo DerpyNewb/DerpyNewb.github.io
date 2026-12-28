@@ -6,6 +6,8 @@ import Vh from '../components/Vh.jsx';
 import { MODS_PAGE as M } from '../data/mods.js';
 import { PERSON } from '../data/site.js';
 
+const count = n => n.toLocaleString('en-US');
+
 export default function ModsPage() {
   const root = useRef(null);
   useRise(root);
@@ -15,7 +17,8 @@ export default function ModsPage() {
       <div className="modhead">
         <div>
           <h1>{M.title}</h1>
-          <p className="tagline">{M.tagline}</p>
+          <p className="tagline">{M.tagline} They're on the Steam Workshop with {M.workshop.items - M.mods.length} other mods and submods, and all {M.workshop.items} together have {count(M.workshop.subs)} subscriptions.</p>
+          <p className="kd">A player who uses several mods is counted once for each.</p>
         </div>
         <ul className="reach">
           <li><a href={M.steam}>Steam Workshop</a></li>
@@ -33,6 +36,7 @@ export default function ModsPage() {
           {M.mods.map(m => (
             <article key={m.id} className="project rise" id={m.id} aria-labelledby={`${m.id}-title`}>
               <h2 id={`${m.id}-title`}>{m.name}</h2>
+              <p className="kd">{count(m.subs)} Steam subscriptions</p>
               <p>{m.say}</p>
               <p className="facts">{m.facts}</p>
               <dl className="ledger">

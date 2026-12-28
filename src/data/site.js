@@ -1,7 +1,14 @@
+export const MOD_SUBS = '444,000';
+
 export const PERSON = {
   name: 'Yohann Mar Gayao',
   tagline: 'AI agents and workflow automation, built in Python and JavaScript.',
-  roleLine: 'Open to AI automation and AI engineering roles, working remotely from Baguio City, Philippines. I’ve also built XR training, game mods and videos made with code.',
+  roleLine: 'Open to AI automation and AI engineering roles, working remotely from Baguio City, Philippines.',
+  alsoLine: ['I’ve also built XR training, videos made with code, and ', ['Total War mods', 'mods.html'], ` with about ${MOD_SUBS} Steam subscriptions.`],
+  demos: [
+    ['Try the support agent', 'https://derpynewb.github.io/support-agent/'],
+    ['Try the lead-to-CRM demo', 'https://derpynewb.github.io/lead-crm-automation/']
+  ],
   email: 'yohanng500@gmail.com',
   github: 'https://github.com/DerpyNewb',
   githubLabel: 'github.com/DerpyNewb',
@@ -27,12 +34,12 @@ export const NAV = [
   { label: 'Total War mods', href: 'mods.html' }
 ];
 
-// facts: Job Hunt/resumes/Yohann_Resume.md; the Steam count is the six Workshop items' current subscriptions, added up
+// facts: Job Hunt/resumes/Yohann_Resume.md; the Steam count adds up the current subscriptions of every item he made on his Workshop page
 export const EXPERIENCE = [
   { when: 'Apr 2025 to Aug 2026', title: 'Project Assistant, Project CrimeXPerience', where: 'University of the Cordilleras, funded by the Philippine Department of Science and Technology',
     did: 'Worked on a crime scene training simulation in AR and VR, made in Unity. Built its scoring, evidence and photography systems, and an AI witness that students question out loud. Also cut its AI cloud costs by 45%.' },
   { when: 'Since 2020', title: 'Total War mods', where: 'Steam Workshop',
-    did: 'Six mods for Total War: WARHAMMER III on the Workshop, with about 101,000 subscriptions on 28 December 2026.', link: ['Open the mods page', 'mods.html'] },
+    did: `Campaign, battle and unit mods for Total War: WARHAMMER II and III, with about ${MOD_SUBS} subscriptions on 28 December 2026.`, link: ['Open the mods page', 'mods.html'] },
   { when: 'Apr to Nov 2024', title: 'Trainee, Accenture and TESDA', where: 'Java software development, then data analytics',
     did: 'Wrote SQL queries and joined code reviews at Accenture. At TESDA, cleaned datasets, ran statistical analyses and built dashboards.' },
   { when: '2020 to 2024', title: 'Computer Science, Artificial Intelligence', where: 'University of the Cordilleras',
