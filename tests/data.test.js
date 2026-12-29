@@ -4,7 +4,7 @@ import { CASES } from '../src/data/cases.js';
 import { RESUMES, ADS, MOD_LINKS, NAV, PERSON } from '../src/data/site.js';
 import * as SITE from '../src/data/site.js';
 import { MODS_PAGE } from '../src/data/mods.js';
-import { DEMOS } from '../src/data/videos.js';
+import { DEMOS, TALL_DEMOS } from '../src/data/videos.js';
 
 const MOD_ANCHORS = ['grand-trade-exchange', 'iron-court', 'great-guilds', 'house-ancillaries',
   'third-person-battles', 'artillery-on-walls', 'hashut-legendary-lords', 'resource-overhaul'];
@@ -54,7 +54,7 @@ describe('site data', () => {
       expect(img(name), name).toBe(true);
   });
   it('points every clip and its poster at a file that exists', () => {
-    for (const clip of DEMOS) for (const f of [clip.src, clip.poster]) expect(existsSync(`public/${f}`), f).toBe(true);
+    for (const clip of [...DEMOS, ...TALL_DEMOS]) for (const f of [clip.src, clip.poster]) expect(existsSync(`public/${f}`), f).toBe(true);
   });
   it('keeps the mods anchors in order on both pages', () => {
     expect(MOD_LINKS.map(m => m.anchor)).toEqual(MOD_ANCHORS);

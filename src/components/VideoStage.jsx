@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { DEMOS, VERTICAL } from '../data/videos.js';
+import { DEMOS, TALL_DEMOS } from '../data/videos.js';
 import Vh from './Vh.jsx';
 
-const LISTS = { tv: DEMOS, phone: VERTICAL }, SIDES = ['tv', 'phone'], CALLED = { tv: 'TV', phone: 'phone' };
+const LISTS = { tv: DEMOS, phone: TALL_DEMOS }, SIDES = ['tv', 'phone'], CALLED = { tv: 'TV', phone: 'phone' };
+const upright = Object.fromEntries(TALL_DEMOS.map(d => [d.name, d.src])), STYLES = [...DEMOS, ...TALL_DEMOS.filter(t => !DEMOS.some(d => d.name === t.name))];
 const other = which => (which === 'tv' ? 'phone' : 'tv');
 
 export default function VideoStage() {
@@ -81,12 +82,11 @@ export default function VideoStage() {
     return (
       <video ref={screens[which]} className={which} controls muted playsInline preload="none" crossOrigin="anonymous" tabIndex={live ? -1 : undefined}
         width={which === 'tv' ? 1280 : 1080} height={which === 'tv' ? 720 : 1920} poster={now.poster} src={now.src}
-        aria-label={which === 'tv' ? `Ten-second style demo: ${now.label}` : now.name}
+        aria-label={`Ten-second style demo: ${now.label}`}
         onPlay={() => setPlaying(p => ({ ...p, [which]: true }))} onPause={() => setPlaying(p => ({ ...p, [which]: false }))} onEmptied={() => setPlaying(p => ({ ...p, [which]: false }))}
         onVolumeChange={e => { const quiet = e.currentTarget.muted; setMuted(m => ({ ...m, [which]: quiet })); }} onEnded={() => pick(which, at[which] + 1)} />
     );
   };
-  const demo = DEMOS[at.tv], tall = VERTICAL[at.phone];
   return (
     <section className={`vstage${live ? ' live' : ''}${live && narrow && side === 'phone' ? ' up' : ''}`} aria-label="Videos on a TV and a phone">
       <div className="view" ref={view}>
@@ -100,7 +100,7 @@ export default function VideoStage() {
       <div className="decks">
         {SIDES.map(which => (
           <div key={which} className="deck" role="group" aria-label={which === 'tv' ? 'TV' : 'Phone'}>
-            <p className="now"><b>{which === 'tv' ? demo.name : tall.name}</b> {which === 'tv' ? demo.caption : <a href={tall.href}>Storyboard and credits<Vh>: {tall.name}</Vh></a>}</p>
+            <p className="now"><b>{LISTS[which][at[which]].name}</b> {LISTS[which][at[which]].caption}</p>
             <div className="keys">
               <button type="button" className="key" onClick={() => toggle(which)}>{playing[which] ? 'Pause' : 'Play'}<Vh> the {CALLED[which]}</Vh></button>
               <button type="button" className="key" onClick={() => sound(which)}>{muted[which] ? 'Turn sound on' : 'Turn sound off'}<Vh> for the {CALLED[which]}</Vh></button>
@@ -117,11 +117,11 @@ export default function VideoStage() {
         ))}
       </div>
       <details className="credits">
-        <summary>Music and picture credits for the ten demos</summary>
+        <summary>Credits for the thirteen style demos</summary>
         <p>CC BY 4.0 works are used under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution licence</a>.</p>
         <ul>
-          {DEMOS.map(d => (
-            <li key={d.src}><b>{d.name}.</b> {d.credit} {d.credits.map(([label, href]) => <a key={href} href={href}>{label}<Vh>: {d.name}</Vh></a>)} <a href={d.src}>Video file<Vh>: {d.name}</Vh></a></li>
+          {STYLES.map(d => (
+            <li key={d.src}><b>{d.name}.</b> {d.credit} {d.credits.map(([label, href]) => <span key={href}><a href={href}>{label}<Vh>: {d.name}</Vh></a> </span>)}<a href={d.src}>Video file<Vh>: {d.name}</Vh></a>{upright[d.name] && upright[d.name] !== d.src && <> <a href={upright[d.name]}>Vertical video file<Vh>: {d.name}</Vh></a></>}</li>
           ))}
         </ul>
       </details>

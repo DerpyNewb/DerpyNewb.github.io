@@ -13,7 +13,7 @@ The case files have their own scenes, built from the same parts (`src/three/kit.
 | Created software | `shelfScene.js` | The four apps on a shelf, each doing its job |
 | This site | `pagesScene.js` | The five versions of the page, from the git history |
 
-Their captions are in `src/data/cases.js` and the video list is in `src/data/videos.js`. The links beside a scene are in the order it plays its projects, and a test checks that. Each scene loads as it comes near the screen, stops when it leaves, and has a Pause button and a still (`public/img/stage-*.webp`). Under reduced motion the stills stay, and the videos wait for a click. The phone's videos stream from the video page's own site.
+Their captions are in `src/data/cases.js` and the video list is in `src/data/videos.js`. The links beside a scene are in the order it plays its projects, and a test checks that. Each scene loads as it comes near the screen, stops when it leaves, and has a Pause button and a still (`public/img/stage-*.webp`). Under reduced motion the stills stay, and the videos wait for a click. The TV plays the ten wide style demos and the phone the twelve that have a vertical version, all from `public/video/`.
 
 ## Working on it
 

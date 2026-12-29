@@ -21,7 +21,7 @@ export const DEMOS = [
     [['Census figures', 'https://en.wikipedia.org/wiki/Census_in_the_Philippines'], ['Music source', 'https://commons.wikimedia.org/?curid=200679461']]),
   demo('demo-photo', 'Photo into 3D', 'a printed photo of a Jollibee opens into a 3D model of the same building, and the lights come on as evening falls',
     'A printed photo opens into a 3D model as day turns to evening.',
-    'Photo: “Jollibee in Intramuros” by Wide Awake!, CC BY 4.0, levelled and cropped. Music: “Epic_Heroic_Orchestral_Dramatic” by SoundFlakes, CC BY 4.0, trimmed.',
+    'Photo: “Jollibee in Intramuros” by Wide Awake!, CC BY 4.0, levelled and cropped. Music: “Epic_Heroic_Orchestral_Dramatic” by SoundFlakes, CC BY 4.0, trimmed. The voice in the vertical version is Gemini text-to-speech.',
     [['Photo source', 'https://commons.wikimedia.org/wiki/File:Jollibee_in_Intramuros_(2026-01-15).jpg'], ['Music source', `${FREESOUND}SoundFlakes/sounds/423499`]]),
   demo('demo-layers', 'Layered 2.5D', 'three vertical videos side by side show a sunset over mountains, boats on a bay, and an island map, each drawn in layers',
     'Flat pictures stand at different depths while the camera drifts past them.',
@@ -45,22 +45,28 @@ export const DEMOS = [
     [['Great Pyramid video', `${PAGE}#giza`], ['Music source', `${FREESOUND}UNIVERSFIELD/sounds/711635`]])
 ];
 
-const tall = (file, name, anchor = file) => ({ src: `${PAGE}media/${file}.mp4`, poster: `${PAGE}media/${file}.jpg`, name, href: `${PAGE}#${anchor}` });
+const upright = (name, key, over) => ({ ...DEMOS.find(d => d.name === name), src: `video/demo-${key}-tall.mp4`, poster: `img/demo-${key}-tall.webp`, ...over });
 
-export const VERTICAL = [
-  tall('bangkusay', 'The Battle of Bangkusay Channel'),
-  tall('manila', 'The Battle of Manila'),
-  tall('baguio', 'The Battle of Baguio'),
-  tall('leyte', 'The Battle of Leyte'),
-  tall('bataan', 'The Battle of Bataan'),
-  tall('manila1570', 'The Battle of Manila, 1570'),
-  tall('dalton', 'The Battle of Balete Pass'),
-  tall('lamitan', 'Lamitan, 1637'),
-  tall('corregidor', 'The Battle of Corregidor'),
-  tall('irisan', 'The Battle of Irisan'),
-  tall('pal-portrait', 'The history of Philippine Airlines', 'pal'),
-  tall('bpi-portrait', 'The history of BPI', 'bpi'),
-  tall('sm-portrait', 'The history of SM', 'sm'),
-  tall('jollibee-portrait', 'The history of Jollibee', 'jollibee'),
-  tall('mactan-portrait', 'The Battle of Mactan', 'mactan')
+export const TALL_DEMOS = [
+  demo('demo-cannae', 'Battle from above', 'Roman and Carthaginian troops move across a map until the Romans are surrounded at Cannae',
+    'Hannibal surrounds the Romans at Cannae, drawn in code with 126,000 marks.',
+    'Troop numbers: Polybius, book 3. Music: “Where is the enemy?!” by code_box, CC0, trimmed. Elevation: Terrain Tiles on AWS (Mapzen), with data courtesy of the U.S. Geological Survey and NOAA.',
+    [['Text of Polybius', 'https://sourcebooks.web.fordham.edu/ancient/polybius-cannae.asp'], ['Music source', `${FREESOUND}code_box/sounds/521374`]]),
+  demo('demo-backups', 'Box-character comedy', 'two box-shaped office workers talk in a server room, and the rack that holds the backups is on fire',
+    'A manager asks where the backups are, and finds out.',
+    'Voices: Gemini text-to-speech. Fire sound: “Fire Crackling 02” by kingsrow, CC0, trimmed.',
+    [['Sound source', `${FREESOUND}kingsrow/sounds/181562`]]),
+  demo('demo-egg', 'Kitchen tip', 'a brown egg sinks in a glass of water, a white one floats, and a cutaway shows the air pocket growing',
+    'A fresh egg sinks and an old one floats, with captions timed to the voice.',
+    'Voice: Gemini text-to-speech. Table texture: Poly Haven, CC0.',
+    [['About the float test', 'https://extension.usu.edu/answers/articles/how-can-i-tell-if-eggs-have-gone-bad']]),
+  upright('Tabletop map', 'tabletop'),
+  upright('Paper collage', 'collage'),
+  upright('Exploded product', 'product'),
+  upright('Data as a city', 'city'),
+  upright('Photo into 3D', 'photo'),
+  upright('Layered 2.5D', 'layers', { label: 'a sunset over mountains, then boats on a bay, then an island map, each drawn in layers' }),
+  upright('3D battle maps', 'maps', { label: 'the coast of Leyte, then the volcanoes of Bataan, then the walled city of Manila, each in 3D' }),
+  upright('Low-poly people', 'people', { label: 'low-poly people in a bank in 1852, a plaza in 1912, and a street in Makati today' }),
+  upright('Flat infographic', 'flat')
 ];

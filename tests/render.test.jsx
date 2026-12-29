@@ -176,7 +176,7 @@ describe('created software case', () => {
 });
 
 import { CASES } from '../src/data/cases.js';
-import { DEMOS, VERTICAL } from '../src/data/videos.js';
+import { DEMOS, TALL_DEMOS } from '../src/data/videos.js';
 import { LINES } from '../src/three/lineScene.js';
 
 describe('case headers', () => {
@@ -193,8 +193,10 @@ describe('case headers', () => {
     for (const c of [CASES[0], CASES[2]]) expect(c.links.map(l => l[1])).toEqual(c.projects.map(p => `#${p.id}`));
   });
   it('credit every demo and link its file, so both work without JavaScript', () => {
-    for (const d of DEMOS) { expect(html, d.name).toContain(`href="${d.src}"`); for (const [, href] of d.credits) expect(html, href).toContain(`href="${href}"`); }
+    for (const d of [...DEMOS, ...TALL_DEMOS]) { expect(html, d.name).toContain(`href="${d.src}"`); for (const [, href] of d.credits) expect(html, href).toContain(`href="${href}"`); }
     expect(DEMOS).toHaveLength(10);
-    expect(new Set(VERTICAL.map(v => v.src)).size).toBe(VERTICAL.length);
+    expect(TALL_DEMOS).toHaveLength(12);
+    for (const list of [DEMOS, TALL_DEMOS]) expect(new Set(list.map(d => d.name)).size).toBe(list.length);
+    expect(new Set([...DEMOS, ...TALL_DEMOS].map(d => d.name)).size).toBe(13);
   });
 });
